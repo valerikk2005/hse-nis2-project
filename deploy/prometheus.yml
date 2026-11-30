@@ -1,0 +1,41 @@
+global:
+  scrape_interval: 2s
+  evaluation_interval: 2s
+
+scrape_configs:
+  # Per-container CPU, throttling, CPU pressure (PSI), memory and network.
+  - job_name: cadvisor
+    static_configs:
+      - targets: ["cadvisor:8080"]
+    metric_relabel_configs:
+      # Keep only containers of this compose project, named by compose service,
+      # and the root cgroup as service="_vm" (whole VM).
+      - source_labels: [container_label_com_docker_compose_project, id]
+        regex: socialnet;.*|;/
+        action: keep
+      - source_labels: [container_label_com_docker_compose_service]
+        target_label: service
+      - source_labels: [id]
+        regex: /
+        target_label: service
+        replacement: _vm
+      - regex: container_label_com_docker_compose_(project|service)|id|image
+        action: labeldrop
+
+  # Per-service/per-operation latency histograms and call counts derived from spans.
+  - job_name: spanmetrics
+    static_configs:
+      - targets: ["otel-collector:8889"]
+
+  # Collector's own health: dropped spans, queue sizes.
+  - job_name: otel-collector
+    static_configs:
+      - targets: ["otel-collector:8888"]
+
+  - job_name: jaeger
+    static_configs:
+      - targets: ["jaeger:14269"]
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

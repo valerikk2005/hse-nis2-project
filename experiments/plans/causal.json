@@ -1,0 +1,211 @@
+{
+ "name": "causal",
+ "defaults": {
+  "sampling": 0.2,
+  "conns": 100,
+  "app_cpus": "0,1,4,5",
+  "warmup": 30,
+  "window": 120,
+  "drain": 15
+ },
+ "runs": [
+  {
+   "out": "results/causal/C-control-unique-id-r01400-s101",
+   "rate": 1400,
+   "seed": 101,
+   "tag": "C-control-unique-id",
+   "cpuset": [
+    "unique-id-service=0,1,4,5,2,6"
+   ]
+  },
+  {
+   "out": "results/causal/D-pool-r01200-s101",
+   "rate": 1200,
+   "seed": 101,
+   "tag": "D-pool",
+   "cpuset": [],
+   "app_cpus": "0,1,4,5,2,6"
+  },
+  {
+   "out": "results/causal/C-control-unique-id-r01200-s101",
+   "rate": 1200,
+   "seed": 101,
+   "tag": "C-control-unique-id",
+   "cpuset": [
+    "unique-id-service=0,1,4,5,2,6"
+   ]
+  },
+  {
+   "out": "results/causal/A-baseline-r01400-s101",
+   "rate": 1400,
+   "seed": 101,
+   "tag": "A-baseline",
+   "cpuset": []
+  },
+  {
+   "out": "results/causal/B-compose-post-r01200-s101",
+   "rate": 1200,
+   "seed": 101,
+   "tag": "B-compose-post",
+   "cpuset": [
+    "compose-post-service=0,1,4,5,2,6"
+   ]
+  },
+  {
+   "out": "results/causal/B-compose-post-r01400-s101",
+   "rate": 1400,
+   "seed": 101,
+   "tag": "B-compose-post",
+   "cpuset": [
+    "compose-post-service=0,1,4,5,2,6"
+   ]
+  },
+  {
+   "out": "results/causal/A-baseline-r01200-s101",
+   "rate": 1200,
+   "seed": 101,
+   "tag": "A-baseline",
+   "cpuset": []
+  },
+  {
+   "out": "results/causal/D-pool-r01400-s101",
+   "rate": 1400,
+   "seed": 101,
+   "tag": "D-pool",
+   "cpuset": [],
+   "app_cpus": "0,1,4,5,2,6"
+  },
+  {
+   "out": "results/causal/A-baseline-r01400-s202",
+   "rate": 1400,
+   "seed": 202,
+   "tag": "A-baseline",
+   "cpuset": []
+  },
+  {
+   "out": "results/causal/B-compose-post-r01400-s202",
+   "rate": 1400,
+   "seed": 202,
+   "tag": "B-compose-post",
+   "cpuset": [
+    "compose-post-service=0,1,4,5,2,6"
+   ]
+  },
+  {
+   "out": "results/causal/D-pool-r01200-s202",
+   "rate": 1200,
+   "seed": 202,
+   "tag": "D-pool",
+   "cpuset": [],
+   "app_cpus": "0,1,4,5,2,6"
+  },
+  {
+   "out": "results/causal/C-control-unique-id-r01200-s202",
+   "rate": 1200,
+   "seed": 202,
+   "tag": "C-control-unique-id",
+   "cpuset": [
+    "unique-id-service=0,1,4,5,2,6"
+   ]
+  },
+  {
+   "out": "results/causal/C-control-unique-id-r01400-s202",
+   "rate": 1400,
+   "seed": 202,
+   "tag": "C-control-unique-id",
+   "cpuset": [
+    "unique-id-service=0,1,4,5,2,6"
+   ]
+  },
+  {
+   "out": "results/causal/D-pool-r01400-s202",
+   "rate": 1400,
+   "seed": 202,
+   "tag": "D-pool",
+   "cpuset": [],
+   "app_cpus": "0,1,4,5,2,6"
+  },
+  {
+   "out": "results/causal/B-compose-post-r01200-s202",
+   "rate": 1200,
+   "seed": 202,
+   "tag": "B-compose-post",
+   "cpuset": [
+    "compose-post-service=0,1,4,5,2,6"
+   ]
+  },
+  {
+   "out": "results/causal/A-baseline-r01200-s202",
+   "rate": 1200,
+   "seed": 202,
+   "tag": "A-baseline",
+   "cpuset": []
+  },
+  {
+   "out": "results/causal/B-compose-post-r01400-s303",
+   "rate": 1400,
+   "seed": 303,
+   "tag": "B-compose-post",
+   "cpuset": [
+    "compose-post-service=0,1,4,5,2,6"
+   ]
+  },
+  {
+   "out": "results/causal/C-control-unique-id-r01400-s303",
+   "rate": 1400,
+   "seed": 303,
+   "tag": "C-control-unique-id",
+   "cpuset": [
+    "unique-id-service=0,1,4,5,2,6"
+   ]
+  },
+  {
+   "out": "results/causal/A-baseline-r01400-s303",
+   "rate": 1400,
+   "seed": 303,
+   "tag": "A-baseline",
+   "cpuset": []
+  },
+  {
+   "out": "results/causal/D-pool-r01400-s303",
+   "rate": 1400,
+   "seed": 303,
+   "tag": "D-pool",
+   "cpuset": [],
+   "app_cpus": "0,1,4,5,2,6"
+  },
+  {
+   "out": "results/causal/D-pool-r01200-s303",
+   "rate": 1200,
+   "seed": 303,
+   "tag": "D-pool",
+   "cpuset": [],
+   "app_cpus": "0,1,4,5,2,6"
+  },
+  {
+   "out": "results/causal/B-compose-post-r01200-s303",
+   "rate": 1200,
+   "seed": 303,
+   "tag": "B-compose-post",
+   "cpuset": [
+    "compose-post-service=0,1,4,5,2,6"
+   ]
+  },
+  {
+   "out": "results/causal/C-control-unique-id-r01200-s303",
+   "rate": 1200,
+   "seed": 303,
+   "tag": "C-control-unique-id",
+   "cpuset": [
+    "unique-id-service=0,1,4,5,2,6"
+   ]
+  },
+  {
+   "out": "results/causal/A-baseline-r01200-s303",
+   "rate": 1200,
+   "seed": 303,
+   "tag": "A-baseline",
+   "cpuset": []
+  }
+ ]
+}

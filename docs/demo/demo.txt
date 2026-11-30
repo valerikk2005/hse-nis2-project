@@ -1,0 +1,40 @@
+# Transcript of results/demo/demo.cast (experiments/demo.sh on the 8-vCPU VM, 29.11.2026).
+# Left column: seconds since the start of the recording.
+
+    0.0  == 1. restore the prefilled database
+   27.7  {"posts": 9622, "user_timeline_entries": 9622, "home_timeline_keys": 962, "home_timeline_entries": 376331}
+   27.7  == 2. content check
+   28.4  author 654 (43 followers), follower 162, non-follower 27
+         [ok] compose returns 200: 200 Successfully upload post
+         [ok] post in the author's user timeline: 11 posts read
+         [ok] author fields: {"user_id": "654", "username": "username_654"}
+         [ok] no media / urls / mentions: {"media": {}, "urls": {}, "user_mentions": {}}
+         [ok] post_type 0, id and timestamp present: id 4901068224290496512 ts 1795973225633
+         [ok] newest in the author's timeline
+         [ok] post in the follower's home timeline: 20 posts read
+         [ok] not in a non-follower's home timeline
+         [ok] not in the author's own home timeline
+         PASS
+   28.5  == 3. measured run: 300 req/s
+   28.6  restore prefill10 ...
+   64.8  wrk2 300 req/s, 105 s, seed 101, sampling 0.2, cpusets default
+  175.7  done results/demo/r00300-s101
+  175.8  == 4. processing
+  182.8  results/demo/r00300-s101: rate 300 ok 298.2/s p50 2.15 p99 3.73 stable True
+  182.9  window 60 s: scheduled 17894, ok 17894, non-2xx 0, unfinished 0; successful rate 298.2 req/s
+         latency ms: mean 2.24, p50 2.15, p95 2.99, p99 3.73 [95% CI 3.60-3.90]
+         waiting to enter each service (client span start -> server span start), ms:
+           compose-post-service     mean 0.107  p99 0.343  calls/s 280
+           text-service             mean 0.054  p99 0.173  calls/s 298
+           url-shorten-service      mean 0.052  p99 0.110  calls/s 298
+           user-service             mean 0.052  p99 0.174  calls/s 298
+           post-storage-service     mean 0.051  p99 0.088  calls/s 298
+           media-service            mean 0.051  p99 0.192  calls/s 298
+           user-mention-service     mean 0.050  p99 0.106  calls/s 298
+           unique-id-service        mean 0.049  p99 0.172  calls/s 298
+           home-timeline-service    mean 0.048  p99 0.115  calls/s 298
+           user-timeline-service    mean 0.047  p99 0.089  calls/s 298
+           social-graph-service     mean 0.046  p99 0.087  calls/s 298
+  184.6  wrote results/demo/trace_p99.png
+  184.8  wrote results/demo/queue_ts.png
+  185.0  check_feeds.log	 queue_ts.png  r00300-s101  trace_p99.png

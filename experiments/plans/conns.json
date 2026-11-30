@@ -1,0 +1,37 @@
+{
+ "name": "conns",
+ "defaults": {
+  "sampling": 0.2,
+  "conns": 100,
+  "app_cpus": "0,1,4,5",
+  "warmup": 30,
+  "window": 120,
+  "drain": 15
+ },
+ "runs": [
+  {
+   "out": "results/conns/c0400-r01320-s101",
+   "rate": 1320,
+   "seed": 101,
+   "conns": 400
+  },
+  {
+   "out": "results/conns/c0025-r01320-s101",
+   "rate": 1320,
+   "seed": 101,
+   "conns": 25
+  },
+  {
+   "out": "results/conns/c0025-r00600-s101",
+   "rate": 600,
+   "seed": 101,
+   "conns": 25
+  },
+  {
+   "out": "results/conns/c0400-r00600-s101",
+   "rate": 600,
+   "seed": 101,
+   "conns": 400
+  }
+ ]
+}

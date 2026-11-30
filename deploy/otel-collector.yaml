@@ -1,0 +1,68 @@
+# Receives the Jaeger spans of the DSB services (UDP, thrift compact, as their jaeger-config
+# expects), forwards them to Jaeger and derives per-service/per-operation latency histograms.
+receivers:
+  jaeger:
+    protocols:
+      thrift_compact:
+        endpoint: 0.0.0.0:6831
+        queue_size: 10000
+        max_packet_size: 65000
+        workers: 8
+      thrift_binary:
+        endpoint: 0.0.0.0:6832
+
+processors:
+  batch:
+    send_batch_size: 2048
+    timeout: 1s
+
+connectors:
+  span_metrics:
+    namespace: traces.span.metrics
+    histogram:
+      unit: ms
+      explicit:
+        buckets: [0.25ms, 0.5ms, 1ms, 2ms, 3ms, 5ms, 7.5ms, 10ms, 15ms, 20ms, 30ms, 50ms, 75ms,
+                  100ms, 150ms, 200ms, 300ms, 500ms, 750ms, 1s, 1.5s, 2s, 3s, 5s, 10s]
+    metrics_flush_interval: 2s
+    metrics_expiration: 10m
+
+exporters:
+  otlp_grpc/jaeger:
+    endpoint: jaeger:4317
+    tls:
+      insecure: true
+    sending_queue:
+      queue_size: 20000
+  # Every received span, one OTLP-JSON export request per line. experiments/run.py truncates
+  # the file before a run and copies it after; analysis/queue.py reads it.
+  file/spans:
+    path: /spans/spans.json
+    flush_interval: 1s
+  prometheus:
+    endpoint: 0.0.0.0:8889
+    resource_to_telemetry_conversion:
+      enabled: false
+
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+service:
+  extensions: [health_check]
+  telemetry:
+    metrics:
+      readers:
+        - pull:
+            exporter:
+              prometheus:
+                host: 0.0.0.0
+                port: 8888
+  pipelines:
+    traces:
+      receivers: [jaeger]
+      processors: [batch]
+      exporters: [otlp_grpc/jaeger, span_metrics, file/spans]
+    metrics:
+      receivers: [span_metrics]
+      exporters: [prometheus]

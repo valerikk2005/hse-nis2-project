@@ -1,0 +1,41 @@
+{
+ "name": "fanout",
+ "defaults": {
+  "sampling": 0.2,
+  "conns": 100,
+  "app_cpus": "0,1,4,5",
+  "warmup": 30,
+  "window": 120,
+  "drain": 15
+ },
+ "runs": [
+  {
+   "out": "results/fanout/r01200-s101",
+   "rate": 1200,
+   "seed": 101,
+   "author_dist": "degree",
+   "tag": "fanout"
+  },
+  {
+   "out": "results/fanout/r00600-s101",
+   "rate": 600,
+   "seed": 101,
+   "author_dist": "degree",
+   "tag": "fanout"
+  },
+  {
+   "out": "results/fanout/r00600-s202",
+   "rate": 600,
+   "seed": 202,
+   "author_dist": "degree",
+   "tag": "fanout"
+  },
+  {
+   "out": "results/fanout/r01200-s202",
+   "rate": 1200,
+   "seed": 202,
+   "author_dist": "degree",
+   "tag": "fanout"
+  }
+ ]
+}

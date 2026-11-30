@@ -1,0 +1,12 @@
+author 883 (50 followers), follower 102, non-follower 96
+[ok] compose returns 200: 200 Successfully upload post
+[ok] post in the author's user timeline: 11 posts read
+[ok] author fields: {"user_id": "883", "username": "username_883"}
+[FAIL] no media / urls / mentions
+[ok] post_type 0, id and timestamp present: id 1442303640894136320 ts 1795956239350
+[ok] newest in the author's timeline
+[ok] post in the follower's home timeline: 20 posts read
+[ok] not in a non-follower's home timeline
+[ok] not in the author's own home timeline
+FAIL
+

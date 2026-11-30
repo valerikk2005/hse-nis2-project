@@ -1,0 +1,268 @@
+# Reduced DeathStarBench Social Network: only the services reached by
+# POST /wrk2-api/post/compose (and by user register/follow, used once to load the social graph),
+# plus tracing, per-container metrics and a wrk2 load generator.
+#
+# Code and configs come from DeathStarBench@6ecb0970 (scripts/fetch_dsb.sh); the media
+# frontend and media-mongodb/memcached are left out because ComposePost never reaches them.
+#
+# CPU sets keep the application, the observability stack and the load generator apart
+# inside the VM, so that load generation and tracing do not steal CPU from the services.
+# Defaults are for the 8-vCPU VM (4 cores x 2 hyperthreads, siblings i and i+4): application
+# on cores 0-1 (vCPU 0,1,4,5), core 2 (vCPU 2,6) kept idle as the reserve that the causal check
+# hands to one service, load generator on vCPU 3 and observability on its sibling 7.
+
+name: socialnet
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "2"
+
+x-microservice: &microservice
+  image: deathstarbench/social-network-microservices:0.4.1@sha256:a845266e98ce15d204ee7b98d41a2a95820af525013ce70f14104f5b9b5e92b6
+  restart: unless-stopped
+  cpuset: ${APP_CPUS:-0,1,4,5}
+  logging: *logging
+  volumes:
+    - ${DSB_DIR:-../third_party/DeathStarBench}/socialNetwork/config:/social-network-microservices/config:ro
+
+x-mongodb: &mongodb
+  image: mongo:4.4.6@sha256:6efa052039903e731e4a5550c68a13c4869ddc93742c716332883fd9c77eb79b
+  restart: unless-stopped
+  cpuset: ${APP_CPUS:-0,1,4,5}
+  logging: *logging
+
+x-redis: &redis
+  image: redis:7.4@sha256:b6b6e3dc0c0952737748e55d5d885272840c7e42ba41ab1d5489f693419882f5
+  restart: unless-stopped
+  cpuset: ${APP_CPUS:-0,1,4,5}
+  logging: *logging
+
+x-memcached: &memcached
+  image: memcached:1.6@sha256:aea0d81d101a9b64fe30cf2cf2f96144e284f8e9552bb084a03f4e12e9043bab
+  restart: unless-stopped
+  cpuset: ${APP_CPUS:-0,1,4,5}
+  logging: *logging
+
+x-observability: &observability
+  restart: unless-stopped
+  cpuset: ${OBS_CPUS:-7}
+  logging: *logging
+
+services:
+  # ---------------------------------------------------------------- entry point
+  nginx-thrift:
+    image: yg397/openresty-thrift:xenial@sha256:6c295fda3c2f6b941d85ebf16421bafac0dcf72450c96f53a2d031b29d8c81ef
+    restart: unless-stopped
+    cpuset: ${APP_CPUS:-0,1,4,5}
+    logging: *logging
+    ports:
+      - "8080:8080"
+    depends_on: [otel-collector, compose-post-service, user-service, social-graph-service]
+    volumes:
+      - ${DSB_DIR:-../third_party/DeathStarBench}/socialNetwork/nginx-web-server/lua-scripts:/usr/local/openresty/nginx/lua-scripts:ro
+      - ${DSB_DIR:-../third_party/DeathStarBench}/socialNetwork/nginx-web-server/pages:/usr/local/openresty/nginx/pages:ro
+      # DSB nginx.conf + access log and request-id span tag (see the file header)
+      - ./nginx/nginx.conf:/usr/local/openresty/nginx/conf/nginx.conf:ro
+      # DSB jaeger-config.json with the sampling ratio of the run (written by experiments/run.py)
+      - ../runtime/nginx-jaeger-config.json:/usr/local/openresty/nginx/jaeger-config.json:ro
+      - ../runtime/nginx-log:/var/log/exp
+      - ${DSB_DIR:-../third_party/DeathStarBench}/socialNetwork/gen-lua:/gen-lua:ro
+      - ${DSB_DIR:-../third_party/DeathStarBench}/socialNetwork/docker/openresty-thrift/lua-thrift:/usr/local/openresty/lualib/thrift:ro
+
+  # ---------------------------------------------------------------- compose path
+  compose-post-service:
+    <<: *microservice
+    entrypoint: ComposePostService
+    depends_on: [otel-collector]
+
+  text-service:
+    <<: *microservice
+    entrypoint: TextService
+    depends_on: [otel-collector]
+
+  url-shorten-service:
+    <<: *microservice
+    entrypoint: UrlShortenService
+    depends_on: [otel-collector, url-shorten-mongodb, url-shorten-memcached]
+  url-shorten-mongodb:
+    <<: *mongodb
+    volumes: ["url-shorten-mongodb-data:/data/db"]
+  url-shorten-memcached:
+    <<: *memcached
+
+  user-mention-service:
+    <<: *microservice
+    entrypoint: UserMentionService
+    depends_on: [otel-collector, user-mongodb, user-memcached]
+
+  user-service:
+    <<: *microservice
+    entrypoint: UserService
+    depends_on: [otel-collector, user-mongodb, user-memcached]
+  user-mongodb:
+    <<: *mongodb
+    volumes: ["user-mongodb-data:/data/db"]
+  user-memcached:
+    <<: *memcached
+
+  media-service:
+    <<: *microservice
+    entrypoint: MediaService
+    depends_on: [otel-collector]
+
+  unique-id-service:
+    <<: *microservice
+    entrypoint: UniqueIdService
+    depends_on: [otel-collector]
+
+  post-storage-service:
+    <<: *microservice
+    entrypoint: PostStorageService
+    depends_on: [otel-collector, post-storage-mongodb, post-storage-memcached]
+  post-storage-mongodb:
+    <<: *mongodb
+    volumes: ["post-storage-mongodb-data:/data/db"]
+  post-storage-memcached:
+    <<: *memcached
+
+  user-timeline-service:
+    <<: *microservice
+    entrypoint: UserTimelineService
+    depends_on: [otel-collector, user-timeline-mongodb, user-timeline-redis]
+  user-timeline-mongodb:
+    <<: *mongodb
+    volumes: ["user-timeline-mongodb-data:/data/db"]
+  user-timeline-redis:
+    <<: *redis
+    volumes: ["user-timeline-redis-data:/data"]
+
+  home-timeline-service:
+    <<: *microservice
+    entrypoint: HomeTimelineService
+    depends_on: [otel-collector, home-timeline-redis]
+  home-timeline-redis:
+    <<: *redis
+    volumes: ["home-timeline-redis-data:/data"]
+
+  social-graph-service:
+    <<: *microservice
+    entrypoint: SocialGraphService
+    depends_on: [otel-collector, social-graph-mongodb, social-graph-redis]
+  social-graph-mongodb:
+    <<: *mongodb
+    volumes: ["social-graph-mongodb-data:/data/db"]
+  social-graph-redis:
+    <<: *redis
+    volumes: ["social-graph-redis-data:/data"]
+
+  # ---------------------------------------------------------------- observability
+  # The services' Jaeger clients send spans over UDP to jaeger-agent:6831 (DSB config).
+  # The collector takes that name, turns spans into per-service latency histograms
+  # (spanmetrics -> Prometheus) and forwards the traces to Jaeger.
+  otel-collector:
+    <<: *observability
+    image: otel/opentelemetry-collector-contrib:0.163.2@sha256:7f22d2a6748110ffb6a59bc0df448bccbf501cdb667d610ede4c61d3863d5849
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./otel-collector.yaml:/etc/otelcol/config.yaml:ro
+      - ../runtime/spans:/spans
+    networks:
+      default:
+        aliases: [jaeger-agent]
+    depends_on: [jaeger]
+
+  jaeger:
+    <<: *observability
+    image: jaegertracing/all-in-one:1.69.0@sha256:82505210a99b18f587c94f40120c2e13ef3a6ac3095eebdb9e9cba9bf5839efd
+    environment:
+      SPAN_STORAGE_TYPE: memory
+      MEMORY_MAX_TRACES: "${JAEGER_MAX_TRACES:-50000}"
+      METRICS_STORAGE_TYPE: prometheus
+      PROMETHEUS_SERVER_URL: http://prometheus:9090
+      PROMETHEUS_QUERY_NAMESPACE: traces_span_metrics
+      PROMETHEUS_QUERY_NORMALIZE_CALLS: "true"
+      PROMETHEUS_QUERY_NORMALIZE_DURATION: "true"
+    ports:
+      - "16686:16686"
+
+  cadvisor:
+    <<: *observability
+    image: ghcr.io/google/cadvisor:0.57.0@sha256:e75bdb03b74b0b6995f208f166fead2e6e555dde73e44200113bb26f41b1981d
+    privileged: true
+    devices: [/dev/kmsg]
+    command:
+      - --docker_only=true
+      - --housekeeping_interval=1s
+      - --allow_dynamic_housekeeping=false
+      - --store_container_labels=false
+      - --whitelisted_container_labels=com.docker.compose.service,com.docker.compose.project
+      - --enable_metrics=cpu,memory,network,pressure
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
+
+  prometheus:
+    <<: *observability
+    image: prom/prometheus:v3.15.1@sha256:fa3302279710be2f21a8301ec17a8b4f2301fd829bd113839b3b6b02b6f191a2
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=30d
+      - --web.enable-admin-api
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+
+  grafana:
+    <<: *observability
+    image: grafana/grafana:13.0.12@sha256:28476aa8096cd8d0f658a05a443b605fffb450e57f444335216175d604cfd23d
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3000:3000"
+    depends_on: [prometheus, jaeger]
+
+  # ---------------------------------------------------------------- load generator
+  # Not started by `up`; used through `docker compose run --rm loadgen ...`.
+  loadgen:
+    profiles: [tools]
+    build:
+      context: ./loadgen
+      additional_contexts:
+        dsb: ${DSB_DIR:-../third_party/DeathStarBench}
+    image: socialnet-loadgen:local
+    cpuset: ${LOADGEN_CPUS:-3}
+    ulimits:
+      nofile: 65536
+    volumes:
+      - ${DSB_DIR:-../third_party/DeathStarBench}/socialNetwork:/dsb:ro
+      - ../loadgen:/loadgen:ro
+      - ../results:/results
+    working_dir: /dsb
+
+volumes:
+  prometheus-data:
+  url-shorten-mongodb-data:
+  user-mongodb-data:
+  post-storage-mongodb-data:
+  user-timeline-mongodb-data:
+  social-graph-mongodb-data:
+  user-timeline-redis-data:
+  home-timeline-redis-data:
+  social-graph-redis-data:

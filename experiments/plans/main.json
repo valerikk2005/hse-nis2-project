@@ -1,0 +1,148 @@
+{
+ "name": "main",
+ "defaults": {
+  "sampling": 0.2,
+  "conns": 100,
+  "app_cpus": "0,1,4,5",
+  "warmup": 30,
+  "window": 120,
+  "drain": 15
+ },
+ "runs": [
+  {
+   "out": "results/main/r01100-s101",
+   "rate": 1100,
+   "seed": 101
+  },
+  {
+   "out": "results/main/r01300-s101",
+   "rate": 1300,
+   "seed": 101
+  },
+  {
+   "out": "results/main/r01000-s101",
+   "rate": 1000,
+   "seed": 101
+  },
+  {
+   "out": "results/main/r01450-s101",
+   "rate": 1450,
+   "seed": 101
+  },
+  {
+   "out": "results/main/r00100-s101",
+   "rate": 100,
+   "seed": 101
+  },
+  {
+   "out": "results/main/r00700-s101",
+   "rate": 700,
+   "seed": 101
+  },
+  {
+   "out": "results/main/r00900-s101",
+   "rate": 900,
+   "seed": 101
+  },
+  {
+   "out": "results/main/r00400-s101",
+   "rate": 400,
+   "seed": 101
+  },
+  {
+   "out": "results/main/r01200-s101",
+   "rate": 1200,
+   "seed": 101
+  },
+  {
+   "out": "results/main/r00700-s202",
+   "rate": 700,
+   "seed": 202
+  },
+  {
+   "out": "results/main/r00400-s202",
+   "rate": 400,
+   "seed": 202
+  },
+  {
+   "out": "results/main/r01100-s202",
+   "rate": 1100,
+   "seed": 202
+  },
+  {
+   "out": "results/main/r01300-s202",
+   "rate": 1300,
+   "seed": 202
+  },
+  {
+   "out": "results/main/r01000-s202",
+   "rate": 1000,
+   "seed": 202
+  },
+  {
+   "out": "results/main/r01450-s202",
+   "rate": 1450,
+   "seed": 202
+  },
+  {
+   "out": "results/main/r01200-s202",
+   "rate": 1200,
+   "seed": 202
+  },
+  {
+   "out": "results/main/r00900-s202",
+   "rate": 900,
+   "seed": 202
+  },
+  {
+   "out": "results/main/r00100-s202",
+   "rate": 100,
+   "seed": 202
+  },
+  {
+   "out": "results/main/r00900-s303",
+   "rate": 900,
+   "seed": 303
+  },
+  {
+   "out": "results/main/r00100-s303",
+   "rate": 100,
+   "seed": 303
+  },
+  {
+   "out": "results/main/r01000-s303",
+   "rate": 1000,
+   "seed": 303
+  },
+  {
+   "out": "results/main/r00700-s303",
+   "rate": 700,
+   "seed": 303
+  },
+  {
+   "out": "results/main/r01100-s303",
+   "rate": 1100,
+   "seed": 303
+  },
+  {
+   "out": "results/main/r01300-s303",
+   "rate": 1300,
+   "seed": 303
+  },
+  {
+   "out": "results/main/r00400-s303",
+   "rate": 400,
+   "seed": 303
+  },
+  {
+   "out": "results/main/r01200-s303",
+   "rate": 1200,
+   "seed": 303
+  },
+  {
+   "out": "results/main/r01450-s303",
+   "rate": 1450,
+   "seed": 303
+  }
+ ]
+}

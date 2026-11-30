@@ -1,0 +1,109 @@
+diff -ruN wrk2a/src/wrk.c wrk2b/src/wrk.c
+--- a/src/wrk.c	2026-11-29 15:16:38
++++ b/src/wrk.c	2026-11-29 15:17:07
+@@ -408,6 +408,28 @@
+         thread->ff = fopen(filename, "w");
+     }
+ 
++    thread->reqlog = NULL;
++    thread->req_seq = 0;
++    const char *reqlog = getenv("WRK_REQLOG");
++    if (reqlog && *reqlog) {
++        char filename[512];
++        snprintf(filename, sizeof filename, "%s.%" PRIu64 ".csv", reqlog, thread->tid);
++        thread->reqlog = fopen(filename, "w");
++        if (!thread->reqlog) {
++            fprintf(stderr, "unable to open %s\n", filename);
++            exit(1);
++        }
++        setvbuf(thread->reqlog, NULL, _IOFBF, 1 << 20);
++        struct timespec mono, real;
++        clock_gettime(CLOCK_MONOTONIC, &mono);
++        clock_gettime(CLOCK_REALTIME, &real);
++        // Times below are CLOCK_MONOTONIC us; this pair converts them to Unix time.
++        fprintf(thread->reqlog, "# mono_us=%" PRIu64 " real_us=%" PRIu64 "\n",
++                (uint64_t) mono.tv_sec * 1000000 + mono.tv_nsec / 1000,
++                (uint64_t) real.tv_sec * 1000000 + real.tv_nsec / 1000);
++        fprintf(thread->reqlog, "tid,seq,conn,sched_us,sent_us,done_us,status\n");
++    }
++
+     // thread->throughput: request/thread/sec
+     // c->throughput = throughput: request/connection/us
+     double throughput = (thread->throughput / 1000000.0) / thread->connections;
+@@ -440,7 +462,20 @@
+     aeMain(loop);
+ 
+     aeDeleteEventLoop(loop);
+- 
++
++    if (thread->reqlog) {
++        // Requests sent but not answered when the run stopped: done_us = 0.
++        connection *cc = thread->cs;
++        for (uint64_t i = 0; i < thread->connections; i++, cc++) {
++            for (uint64_t k = cc->complete; k < cc->sent; k++) {
++                fprintf(thread->reqlog, "%" PRIu64 ",%" PRIu64 ",%" PRIu64 ",%" PRIu64 ",%" PRIu64 ",0,0\n",
++                        thread->tid, cc->seq_ring[k & MAXO], i,
++                        cc->sched_ring[k & MAXO], cc->actual_latency_start[k & MAXO]);
++            }
++        }
++        fclose(thread->reqlog);
++    }
++
+     zfree(thread->cs);
+ 
+     if (cfg.print_realtime_latency && (thread->tid % cfg.threads) == 0) fclose(thread->ff);
+@@ -698,7 +733,15 @@
+         c->state = FIELD;
+     }
+ 
++    if (thread->reqlog && c->complete < c->sent) {
++        uint64_t k = c->complete & MAXO;
++        fprintf(thread->reqlog, "%" PRIu64 ",%" PRIu64 ",%" PRIu64 ",%" PRIu64 ",%" PRIu64 ",%" PRIu64 ",%d\n",
++                thread->tid, c->seq_ring[k], (uint64_t) (c - thread->cs),
++                c->sched_ring[k], c->actual_latency_start[k], now, status);
++    }
++
+     if (now >= thread->stop_at) {
++        c->complete++;  // logged above; keep it out of the in-flight list written at exit
+         aeStop(thread->loop);
+         goto done;
+     }
+@@ -782,6 +825,7 @@
+ 
+     if (!c->written && cfg.dynamic) {
+         script_request(thread->L, &c->request, &c->length);
++        c->cur_seq = thread->req_seq++;
+     }
+     // buf: indicates the pos. where the request remaining to send is.
+     char  *buf = c->request + c->written;
+@@ -796,6 +840,8 @@
+     if (!c->written) {
+         c->start = time_us();
+         c->actual_latency_start[c->sent & MAXO] = c->start;
++        c->sched_ring[c->sent & MAXO] = c->thread_next;
++        c->seq_ring[c->sent & MAXO] = c->cur_seq;
+         c->sent ++;
+     }
+     c->written += n;
+diff -ruN wrk2a/src/wrk.h wrk2b/src/wrk.h
+--- a/src/wrk.h	2026-11-29 15:16:38
++++ b/src/wrk.h	2026-11-29 15:16:57
+@@ -55,6 +55,8 @@
+     errors errors;
+     struct connection *cs;
+     FILE* ff;
++    FILE* reqlog;      // per-request log (WRK_REQLOG), one file per thread
++    uint64_t req_seq;  // requests built by the script so far (= seq in X-Request-Id)
+ } thread;
+ 
+ typedef struct {
+@@ -87,6 +89,9 @@
+     buffer body;
+     char buf[RECVBUF];
+     uint64_t actual_latency_start[MAXO+1];
++    uint64_t sched_ring[MAXO+1];  // scheduled send time of each request in flight
++    uint64_t seq_ring[MAXO+1];    // its thread-level sequence number
++    uint64_t cur_seq;             // seq of the request currently being written
+     // Internal tracking numbers (used purely for debugging):
+ } connection;
+ 

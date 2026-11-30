@@ -1,0 +1,24 @@
+{
+ "name": "dbgrowth",
+ "defaults": {
+  "sampling": 0.2,
+  "conns": 100,
+  "app_cpus": "0,1,4,5",
+  "warmup": 30,
+  "window": 120,
+  "drain": 15
+ },
+ "runs": [
+  {
+   "out": "results/dbgrowth/grow-r01320-s101",
+   "rate": 1320,
+   "seed": 101
+  },
+  {
+   "out": "results/dbgrowth/grown-r00600-s101",
+   "rate": 600,
+   "seed": 101,
+   "snapshot": ""
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+third_party/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+runtime/
+
+# All measurements stay outside git (see nis/results.md); the report keeps its tables and
+# figures in docs/img and the demo recording in docs/demo.
+results/
+# KT1-era local series and tools superseded by docs/experiments.md
+analysis/analyze.py
+docs/report.md
+docs/stand.md
+docs/plan-kt2.md

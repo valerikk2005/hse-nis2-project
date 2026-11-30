@@ -1,0 +1,44 @@
+diff --git a/src/ae.c b/src/ae.c
+index 90be4e2..f1dae92 100644
+--- a/src/ae.c
++++ b/src/ae.c
+@@ -149,11 +149,11 @@ int aeGetFileEvents(aeEventLoop *eventLoop, int fd) {
+ 
+ static void aeGetTime(long *seconds, long *milliseconds)
+ {
+-    struct timeval tv;
++    struct timespec tv;
+ 
+-    gettimeofday(&tv, NULL);
++    clock_gettime(CLOCK_MONOTONIC, &tv);
+     *seconds = tv.tv_sec;
+-    *milliseconds = tv.tv_usec/1000;
++    *milliseconds = tv.tv_nsec/1000000;
+ }
+ 
+ static void aeAddMillisecondsToNow(long long milliseconds, long *sec, long *ms) {
+diff --git a/src/wrk.c b/src/wrk.c
+index d0f9bee..a799889 100644
+--- a/src/wrk.c
++++ b/src/wrk.c
+@@ -1,6 +1,7 @@
+ // Copyright (C) 2012 - Will Glozer.  All rights reserved.
+ 
+ #include "wrk.h"
++#include <time.h>
+ #include "unistd.h"
+ #include "script.h"
+ #include "main.h"
+@@ -835,9 +836,9 @@ static void socket_readable(aeEventLoop *loop, int fd, void *data, int mask) {
+ }
+ 
+ static uint64_t time_us() {
+-    struct timeval t;
+-    gettimeofday(&t, NULL);
+-    return (t.tv_sec * 1000000) + t.tv_usec;
++    struct timespec t;
++    clock_gettime(CLOCK_MONOTONIC, &t);
++    return (t.tv_sec * 1000000) + t.tv_nsec / 1000;
+ }
+ 
+ static char *copy_url_part(char *url, struct http_parser_url *parts, enum http_parser_url_fields field) {
