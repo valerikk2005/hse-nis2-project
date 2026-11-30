@@ -62,7 +62,7 @@ function _M.ReadHomeTimeline()
   local tracer = bridge_tracer.new_from_global()
   local parent_span_context = tracer:binary_extract(
       ngx.var.opentracing_binary_context)
-  local span = tracer:start_span("Login",
+  local span = tracer:start_span("ReadHomeTimeline",
       {["references"] = {{"child_of", parent_span_context}}})
   local carrier = {}
   tracer:text_map_inject(span:context(), carrier)
@@ -114,6 +114,7 @@ function _M.ReadHomeTimeline()
     local status, ret = pcall(client.ReadHomeTimeline, client, req_id,
         user_id, tonumber(args.start), tonumber(args.stop), carrier)
     GenericObjectPool:returnConnection(client)
+    span:finish()
     if not status then
       ngx.status = ngx.HTTP_INTERNAL_SERVER_ERROR
       if (ret.message) then

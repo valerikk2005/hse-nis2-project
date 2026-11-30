@@ -67,6 +67,7 @@ function _M.GetFollower()
     local status, ret = pcall(client.GetFollowers, client, req_id,
         user_id, carrier)
     GenericObjectPool:returnConnection(client)
+    span:finish()
     if not status then
       ngx.status = ngx.HTTP_INTERNAL_SERVER_ERROR
       if (ret.message) then

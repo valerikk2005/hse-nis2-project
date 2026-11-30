@@ -1,6 +1,6 @@
 {
   "service_name": "nginx-web-server",
-  "diabled": false,
+  "disabled": false,
   "reporter": {
     "logSpans": false,
     "localAgentHostPort": "jaeger-agent:6831",
@@ -8,7 +8,7 @@
     "bufferFlushInterval": 10
   },
   "sampler": {
-    "type": "probabilistic",
-    "param": 0.2
+    "type": "const",
+    "param": 1
   }
 }

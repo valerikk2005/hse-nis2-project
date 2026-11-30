@@ -589,25 +589,27 @@ void SocialGraphHandler::GetFollowers(
 
       // Update Redis
       std::string key = std::to_string(user_id) + ":followers";
-      auto redis_insert_span = opentracing::Tracer::Global()->StartSpan(
-          "social_graph_redis_insert_client",
-          {opentracing::ChildOf(&span->context())});
-      try {
-        if (_redis_client_pool) {
-          _redis_client_pool->zadd(key, redis_zset.begin(), redis_zset.end());
-        } 
-        else if (IsRedisReplicationEnabled()) {
-            _redis_primary_client_pool->zadd(key, redis_zset.begin(), redis_zset.end());
+      if (!redis_zset.empty()) {
+        auto redis_insert_span = opentracing::Tracer::Global()->StartSpan(
+            "social_graph_redis_insert_client",
+            {opentracing::ChildOf(&span->context())});
+        try {
+          if (_redis_client_pool) {
+            _redis_client_pool->zadd(key, redis_zset.begin(), redis_zset.end());
+          }
+          else if (IsRedisReplicationEnabled()) {
+              _redis_primary_client_pool->zadd(key, redis_zset.begin(), redis_zset.end());
+          }
+          else {
+            _redis_cluster_client_pool->zadd(key, redis_zset.begin(),
+                                             redis_zset.end());
+          }
+        } catch (const Error &err) {
+          LOG(error) << err.what();
+          throw err;
         }
-        else {
-          _redis_cluster_client_pool->zadd(key, redis_zset.begin(),
-                                           redis_zset.end());
-        }
-      } catch (const Error &err) {
-        LOG(error) << err.what();
-        throw err;
+        redis_insert_span->Finish();
       }
-      redis_span->Finish();
     } else {
       LOG(warning) << "user_id: " << user_id << " not found";
       find_span->Finish();
@@ -741,25 +743,27 @@ void SocialGraphHandler::GetFollowees(
 
       // Update redis
       std::string key = std::to_string(user_id) + ":followees";
-      auto redis_insert_span = opentracing::Tracer::Global()->StartSpan(
-          "social_graph_redis_insert_client",
-          {opentracing::ChildOf(&span->context())});
-      try {
-        if (_redis_client_pool) {
-          _redis_client_pool->zadd(key, redis_zset.begin(), redis_zset.end());
-        } 
-        else if (IsRedisReplicationEnabled()) {
-            _redis_primary_client_pool->zadd(key, redis_zset.begin(), redis_zset.end());
+      if (!redis_zset.empty()) {
+        auto redis_insert_span = opentracing::Tracer::Global()->StartSpan(
+            "social_graph_redis_insert_client",
+            {opentracing::ChildOf(&span->context())});
+        try {
+          if (_redis_client_pool) {
+            _redis_client_pool->zadd(key, redis_zset.begin(), redis_zset.end());
+          }
+          else if (IsRedisReplicationEnabled()) {
+              _redis_primary_client_pool->zadd(key, redis_zset.begin(), redis_zset.end());
+          }
+          else {
+            _redis_cluster_client_pool->zadd(key, redis_zset.begin(),
+                                             redis_zset.end());
+          }
+        } catch (const Error &err) {
+          LOG(error) << err.what();
+          throw err;
         }
-        else {
-          _redis_cluster_client_pool->zadd(key, redis_zset.begin(),
-                                           redis_zset.end());
-        }
-      } catch (const Error &err) {
-        LOG(error) << err.what();
-        throw err;
+        redis_insert_span->Finish();
       }
-      redis_span->Finish();
     }
   }
   span->Finish();

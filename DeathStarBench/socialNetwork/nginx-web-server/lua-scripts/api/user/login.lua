@@ -42,6 +42,7 @@ function _M.Login()
   local status, ret = pcall(client.Login, client, req_id,
       args.username, args.password, carrier)
   GenericObjectPool:returnConnection(client)
+  span:finish()
 
   if not status then
     ngx.status = ngx.HTTP_INTERNAL_SERVER_ERROR
@@ -63,7 +64,6 @@ function _M.Login()
     ngx.redirect("../../main.html?username=" .. args.username)
     ngx.exit(ngx.HTTP_OK)
   end
-  span:finish()
 end
 
 return _M
