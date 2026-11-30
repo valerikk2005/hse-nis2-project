@@ -1,0 +1,47 @@
+x-limits: &limits
+  cpus: 1.0
+  mem_limit: 1g
+  memswap_limit: 1g
+
+services:
+  nginx-thrift:
+    <<: *limits
+    extends:
+      file: docker-compose.yml
+      service: nginx-thrift
+  user-timeline-service:
+    <<: *limits
+    extends:
+      file: docker-compose.yml
+      service: user-timeline-service
+  user-timeline-redis:
+    <<: *limits
+    extends:
+      file: docker-compose.yml
+      service: user-timeline-redis
+  user-timeline-mongodb:
+    <<: *limits
+    extends:
+      file: docker-compose.yml
+      service: user-timeline-mongodb
+  post-storage-service:
+    <<: *limits
+    extends:
+      file: docker-compose.yml
+      service: post-storage-service
+  post-storage-mongodb:
+    <<: *limits
+    extends:
+      file: docker-compose.yml
+      service: post-storage-mongodb
+  post-storage-memcached:
+    <<: *limits
+    extends:
+      file: docker-compose.yml
+      service: post-storage-memcached
+  jaeger-agent:
+    <<: *limits
+    extends:
+      file: docker-compose.yml
+      service: jaeger-agent
+    command: ["--memory.max-traces=10000"]
