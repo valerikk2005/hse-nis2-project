@@ -10,11 +10,11 @@
 
 ## Сокращённый запуск
 
-К первой контрольной точке укажите требования к окружению и команды технических проверок или ссылку на них в `nis/checkpoints/01.md`. Ко второй точке добавьте команды запуска небольшого сквозного примера на обычной машине.
-
-```text
-команды запуска
-```
+| Конфигурация | Короткий запуск после подготовки окружения |
+|---|---|
+| `compose-post` | `make demo` из корня соответствующей ветки. |
+| `read-home-timeline` | `bash wrk2/demo.sh /tmp/kt2-wrk2/wrk demonstration-reproduction` из `nis/checkpoints/02-home-timeline`. |
+| `read-user-timeline` | `python3 experiments/bottleneck/demo.py --out /tmp/nis2-demo` из `DeathStarBench/socialNetwork`. |
 
 ## Навигация
 
