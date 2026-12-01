@@ -1,0 +1,95 @@
+[
+  {
+    "target_rps": 50,
+    "duration_s": 20,
+    "window_start_unix_us": 1796073794470523,
+    "planned": 1000,
+    "started_in_window": 1000,
+    "http_200": 1000,
+    "success": 1000,
+    "errors": 0,
+    "warmup_errors": 0,
+    "success_rps_in_window": 50.0,
+    "successful_completed_after_window": 0,
+    "http_latency_ms": {
+      "mean": 3.8949,
+      "p50": 4.0688,
+      "p95": 5.3851,
+      "p99": 6.1663
+    },
+    "scheduled_latency_ms": {
+      "mean": 5.5939,
+      "p50": 5.52,
+      "p95": 7.9976,
+      "p99": 8.9682
+    },
+    "dispatch_delay_ms": {
+      "mean": 1.699,
+      "p50": 1.6022,
+      "p95": 3.7019,
+      "p99": 4.0775
+    }
+  },
+  {
+    "target_rps": 150,
+    "duration_s": 20,
+    "window_start_unix_us": 1796073819464151,
+    "planned": 3000,
+    "started_in_window": 3000,
+    "http_200": 3000,
+    "success": 3000,
+    "errors": 0,
+    "warmup_errors": 0,
+    "success_rps_in_window": 150.0,
+    "successful_completed_after_window": 0,
+    "http_latency_ms": {
+      "mean": 2.1399,
+      "p50": 1.938,
+      "p95": 3.5743,
+      "p99": 4.2862
+    },
+    "scheduled_latency_ms": {
+      "mean": 2.508,
+      "p50": 2.3166,
+      "p95": 4.0813,
+      "p99": 4.8768
+    },
+    "dispatch_delay_ms": {
+      "mean": 0.3681,
+      "p50": 0.2864,
+      "p95": 1.0806,
+      "p99": 1.3273
+    }
+  },
+  {
+    "target_rps": 300,
+    "duration_s": 20,
+    "window_start_unix_us": 1796073844475537,
+    "planned": 6000,
+    "started_in_window": 5999,
+    "http_200": 6000,
+    "success": 6000,
+    "errors": 0,
+    "warmup_errors": 0,
+    "success_rps_in_window": 299.95,
+    "successful_completed_after_window": 1,
+    "http_latency_ms": {
+      "mean": 1.9263,
+      "p50": 1.4763,
+      "p95": 2.8197,
+      "p99": 13.2565
+    },
+    "scheduled_latency_ms": {
+      "mean": 2.321,
+      "p50": 1.7473,
+      "p95": 3.1593,
+      "p99": 23.6799
+    },
+    "dispatch_delay_ms": {
+      "mean": 0.3947,
+      "p50": 0.2221,
+      "p95": 0.541,
+      "p99": 3.4598
+    }
+  }
+]

@@ -1,0 +1,95 @@
+{
+  "observed_at_utc": "2026-11-30T21:24:53.516927+00:00",
+  "deathstarbench_source_revision": "6ecb09706140f8730b5385c08f1386c654c3c526",
+  "source_archive_sha256": "1042fe02a980d4c8bd191b80a822182e3a9fcb682580874d32a2d0d7b5b72628",
+  "compose": "Docker Compose version v2.39.4",
+  "colima": "colima version 0.10.3",
+  "vm": {
+    "os": "Ubuntu 24.04.4 LTS",
+    "architecture": "aarch64",
+    "cpus": 4,
+    "mem_total_bytes": 6197370880,
+    "docker_server": "29.5.2",
+    "kernel": "6.8.0-117-generic"
+  },
+  "architecture_note": "Apple Silicon host, aarch64 Linux guest, amd64 application and nginx images via Rosetta",
+  "client_location": "same Linux guest as Docker, via its loopback-published HTTP port",
+  "services": {
+    "user-timeline-service": "deathstarbench/social-network-microservices:0.4.1",
+    "url-shorten-service": "deathstarbench/social-network-microservices:0.4.1",
+    "user-service": "deathstarbench/social-network-microservices:0.4.1",
+    "media-service": "deathstarbench/social-network-microservices:0.4.1",
+    "post-storage-service": "deathstarbench/social-network-microservices:0.4.1",
+    "unique-id-service": "deathstarbench/social-network-microservices:0.4.1",
+    "social-graph-service": "deathstarbench/social-network-microservices:0.4.1",
+    "nginx-thrift": "yg397/openresty-thrift:xenial",
+    "compose-post-service": "deathstarbench/social-network-microservices:0.4.1",
+    "home-timeline-service": "deathstarbench/social-network-microservices:0.4.1",
+    "text-service": "deathstarbench/social-network-microservices:0.4.1",
+    "user-mention-service": "deathstarbench/social-network-microservices:0.4.1",
+    "social-graph-redis": "redis:7.4-alpine",
+    "user-memcached": "memcached:1.6-alpine",
+    "post-storage-memcached": "memcached:1.6-alpine",
+    "url-shorten-memcached": "memcached:1.6-alpine",
+    "home-timeline-redis": "redis:7.4-alpine",
+    "media-memcached": "memcached:1.6-alpine",
+    "user-timeline-redis": "redis:7.4-alpine",
+    "social-graph-mongodb": "mongo:4.4.6",
+    "jaeger-agent": "jaegertracing/all-in-one:1.62.0",
+    "media-mongodb": "mongo:4.4.6",
+    "post-storage-mongodb": "mongo:4.4.6",
+    "user-timeline-mongodb": "mongo:4.4.6",
+    "user-mongodb": "mongo:4.4.6",
+    "url-shorten-mongodb": "mongo:4.4.6"
+  },
+  "images": {
+    "deathstarbench/social-network-microservices:0.4.1": {
+      "id": "sha256:a845266e98ce15d204ee7b98d41a2a95820af525013ce70f14104f5b9b5e92b6",
+      "os": "linux",
+      "architecture": "amd64",
+      "repo_digests": [
+        "deathstarbench/social-network-microservices@sha256:a845266e98ce15d204ee7b98d41a2a95820af525013ce70f14104f5b9b5e92b6"
+      ]
+    },
+    "jaegertracing/all-in-one:1.62.0": {
+      "id": "sha256:836e9b69c88afbedf7683ea7162e179de63b1f981662e83f5ebb68badadc710f",
+      "os": "linux",
+      "architecture": "arm64",
+      "repo_digests": [
+        "jaegertracing/all-in-one@sha256:836e9b69c88afbedf7683ea7162e179de63b1f981662e83f5ebb68badadc710f"
+      ]
+    },
+    "memcached:1.6-alpine": {
+      "id": "sha256:084fb554292d1447bc2c68b80c2331b98834514f56c866bc21a61be3c2ee376d",
+      "os": "linux",
+      "architecture": "arm64",
+      "repo_digests": [
+        "memcached@sha256:084fb554292d1447bc2c68b80c2331b98834514f56c866bc21a61be3c2ee376d"
+      ]
+    },
+    "mongo:4.4.6": {
+      "id": "sha256:6efa052039903e731e4a5550c68a13c4869ddc93742c716332883fd9c77eb79b",
+      "os": "linux",
+      "architecture": "arm64",
+      "repo_digests": [
+        "mongo@sha256:6efa052039903e731e4a5550c68a13c4869ddc93742c716332883fd9c77eb79b"
+      ]
+    },
+    "redis:7.4-alpine": {
+      "id": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+      "os": "linux",
+      "architecture": "arm64",
+      "repo_digests": [
+        "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+      ]
+    },
+    "yg397/openresty-thrift:xenial": {
+      "id": "sha256:6c295fda3c2f6b941d85ebf16421bafac0dcf72450c96f53a2d031b29d8c81ef",
+      "os": "linux",
+      "architecture": "amd64",
+      "repo_digests": [
+        "yg397/openresty-thrift@sha256:6c295fda3c2f6b941d85ebf16421bafac0dcf72450c96f53a2d031b29d8c81ef"
+      ]
+    }
+  }
+}

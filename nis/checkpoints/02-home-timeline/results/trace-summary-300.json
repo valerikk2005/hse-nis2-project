@@ -1,0 +1,58 @@
+{
+  "target_rps": 300,
+  "jaeger_returned": 40,
+  "valid_pairs": 40,
+  "out_of_bounds": 0,
+  "rpc_entry_proxy_ms": {
+    "mean": 0.1396,
+    "p50": 0.129,
+    "p95": 0.19,
+    "p99": 0.307
+  },
+  "example_trace_id": "2c8a7ca68d589b41",
+  "example_rpc_entry_proxy_us": 133,
+  "example_spans": [
+    {
+      "service": "nginx-web-server",
+      "operation": "/wrk2-api/home-timeline/read",
+      "start_us": 0,
+      "duration_us": 2411
+    },
+    {
+      "service": "nginx-web-server",
+      "operation": "/wrk2-api/home-timeline/read",
+      "start_us": 931,
+      "duration_us": 1480
+    },
+    {
+      "service": "nginx-web-server",
+      "operation": "read_home_timeline_client",
+      "start_us": 975,
+      "duration_us": 1411
+    },
+    {
+      "service": "home-timeline-service",
+      "operation": "read_home_timeline_server",
+      "start_us": 1108,
+      "duration_us": 697
+    },
+    {
+      "service": "home-timeline-service",
+      "operation": "read_home_timeline_redis_find_client",
+      "start_us": 1112,
+      "duration_us": 93
+    },
+    {
+      "service": "post-storage-service",
+      "operation": "post_storage_read_posts_server",
+      "start_us": 1283,
+      "duration_us": 409
+    },
+    {
+      "service": "post-storage-service",
+      "operation": "post_storage_mmc_mget_client",
+      "start_us": 1352,
+      "duration_us": 285
+    }
+  ]
+}
