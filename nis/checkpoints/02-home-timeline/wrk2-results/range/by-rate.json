@@ -1,0 +1,74 @@
+[
+  {
+    "rate": 300,
+    "repeats": 1,
+    "sustained": 1,
+    "median_success_rps": 307.4667,
+    "median_p99_ms": 3.017,
+    "p99_range_ms": [
+      3.017,
+      3.017
+    ],
+    "stable_tail_factor_range": [
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "rate": 900,
+    "repeats": 1,
+    "sustained": 1,
+    "median_success_rps": 909.2667,
+    "median_p99_ms": 2.59,
+    "p99_range_ms": [
+      2.59,
+      2.59
+    ],
+    "stable_tail_factor_range": [
+      1.183090074254028,
+      1.183090074254028
+    ]
+  },
+  {
+    "rate": 1800,
+    "repeats": 1,
+    "sustained": 1,
+    "median_success_rps": 1795.0,
+    "median_p99_ms": 3.13,
+    "p99_range_ms": [
+      3.13,
+      3.13
+    ],
+    "stable_tail_factor_range": [
+      1.2879306294839388,
+      1.2879306294839388
+    ]
+  },
+  {
+    "rate": 3600,
+    "repeats": 1,
+    "sustained": 1,
+    "median_success_rps": 3565.7333,
+    "median_p99_ms": 135.462,
+    "p99_range_ms": [
+      135.462,
+      135.462
+    ],
+    "stable_tail_factor_range": [
+      5.135735206544296,
+      5.135735206544296
+    ]
+  },
+  {
+    "rate": 5400,
+    "repeats": 1,
+    "sustained": 0,
+    "median_success_rps": 2782.1333,
+    "median_p99_ms": 12050.583,
+    "p99_range_ms": [
+      12050.583,
+      12050.583
+    ],
+    "stable_tail_factor_range": null
+  }
+]

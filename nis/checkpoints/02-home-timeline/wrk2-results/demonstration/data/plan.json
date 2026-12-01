@@ -1,0 +1,12 @@
+{
+  "runs": [
+    [
+      300,
+      101
+    ]
+  ],
+  "warmup_s": 30,
+  "duration_s": 60,
+  "drain_s": 15,
+  "wrk2_cpus": "3"
+}

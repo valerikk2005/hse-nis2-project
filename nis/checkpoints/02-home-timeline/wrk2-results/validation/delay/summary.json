@@ -1,0 +1,43 @@
+{
+  "target_rps": 200,
+  "duration_s": 10,
+  "window_start_unix_us": 1796120854765845,
+  "planned": 1945,
+  "sent": 1945,
+  "completed": 1945,
+  "success": 1945,
+  "non_2xx": 0,
+  "unsent": 0,
+  "unfinished": 0,
+  "success_rps_scheduled_cohort": 194.5,
+  "success_rps_in_window": 194.2,
+  "latency_ms": {
+    "mean": 11.3017,
+    "p50": 11.129,
+    "p95": 12.462,
+    "p99": 15.798
+  },
+  "dispatch_delay_ms": {
+    "mean": 1.1901,
+    "p50": 1.123,
+    "p95": 2.439,
+    "p99": 3.255
+  },
+  "first_half_ms": {
+    "mean": 11.3188,
+    "p50": 11.14,
+    "p95": 12.548,
+    "p99": 15.786
+  },
+  "second_half_ms": {
+    "mean": 11.2845,
+    "p50": 11.124,
+    "p95": 12.374,
+    "p99": 17.169
+  },
+  "pending_at_window_end": 3,
+  "pending_slope_per_s": -0.1091,
+  "sustained": true,
+  "seed": 101,
+  "wrk2_cpu_s": 0.304
+}

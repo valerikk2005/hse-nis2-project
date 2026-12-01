@@ -1,0 +1,10 @@
+DeathStarBench source revision 6ecb09706140f8730b5385c08f1386c654c3c526
+LuaJIT revision 2090842410e0ba6f81fad310a77bf5432488249a
+Instrumentation patch SHA-256 8a3ddfebe0b2a842d63a300280b3417eac2be68263e6207719d2bd63ab902c1d
+Linux 6.8.0-117-generic aarch64 GNU/Linux
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)
+Docker version 29.5.2, build 79eb04c
+Python 3.12.3
+addc439b8ff7746236eb24bb14b5d186975a665b5db4a895171c261b000f9ad2  /tmp/nis-kt2-wrk2/wrk
+4

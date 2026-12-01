@@ -1,0 +1,319 @@
+diff --git a/src/ae.c b/src/ae.c
+index 90be4e2..5223e10 100644
+--- a/src/ae.c
++++ b/src/ae.c
+@@ -69,7 +69,7 @@ aeEventLoop *aeCreateEventLoop(int setsize) {
+     eventLoop->fired = zmalloc(sizeof(aeFiredEvent)*setsize);
+     if (eventLoop->events == NULL || eventLoop->fired == NULL) goto err;
+     eventLoop->setsize = setsize;
+-    eventLoop->lastTime = time(NULL);
++    eventLoop->lastTime = 0;
+     eventLoop->timeEventHead = NULL;
+     eventLoop->timeEventNextId = 0;
+     eventLoop->stop = 0;
+@@ -149,11 +149,10 @@ int aeGetFileEvents(aeEventLoop *eventLoop, int fd) {
+ 
+ static void aeGetTime(long *seconds, long *milliseconds)
+ {
+-    struct timeval tv;
+-
+-    gettimeofday(&tv, NULL);
+-    *seconds = tv.tv_sec;
+-    *milliseconds = tv.tv_usec/1000;
++    struct timespec ts;
++    clock_gettime(CLOCK_MONOTONIC, &ts);
++    *seconds = ts.tv_sec;
++    *milliseconds = ts.tv_nsec / 1000000;
+ }
+ 
+ static void aeAddMillisecondsToNow(long long milliseconds, long *sec, long *ms) {
+@@ -242,7 +241,8 @@ static int processTimeEvents(aeEventLoop *eventLoop) {
+     int processed = 0;
+     aeTimeEvent *te;
+     long long maxId;
+-    time_t now = time(NULL);
++    long now, unused_ms;
++    aeGetTime(&now, &unused_ms);
+ 
+     /* If the system clock is moved to the future, and then set back to the
+      * right value, time events may be delayed in a random way. Often this
+diff --git a/src/hdr_histogram.c b/src/hdr_histogram.c
+index 57c6324..fcf0dfe 100644
+--- a/src/hdr_histogram.c
++++ b/src/hdr_histogram.c
+@@ -7,12 +7,10 @@
+ #include <stdlib.h>
+ #include <stdbool.h>
+ #include <math.h>
+-#include <x86intrin.h>
+ #include <assert.h>
+ #include <stdio.h>
+ #include <string.h>
+ #include <stdint.h>
+-#include <zlib.h>
+ #include <errno.h>
+ #include <inttypes.h>
+ 
+diff --git a/src/wrk.c b/src/wrk.c
+index d0f9bee..1ffeb20 100644
+--- a/src/wrk.c
++++ b/src/wrk.c
+@@ -7,6 +7,7 @@
+ #include "hdr_histogram.h"
+ #include "stats.h"
+ #include "assert.h"
++#include <time.h>
+ 
+ // Max recordable latency of 1 day
+ #define MAX_LATENCY 24L * 60 * 60 * 1000000
+@@ -52,6 +53,36 @@ static struct http_parser_settings parser_settings = {
+ };
+ 
+ static volatile sig_atomic_t stop = 0;
++static const char *timing_prefix;
++static uint64_t timing_seed;
++static uint64_t drain_us;
++uint64_t gen_next(connection *c);
++
++static void timing_event(connection *c, char event, uint64_t sequence,
++                         uint64_t planned, uint64_t timestamp, int status) {
++    if (c->thread->timing != NULL) {
++        fprintf(c->thread->timing, "%c,%"PRIu64",%"PRIu64",%"PRIu64",%"PRIu64",%d\n",
++                event, c->id, sequence, planned, timestamp, status);
++    }
++}
++
++static int stop_after_drain(aeEventLoop *loop, long long id, void *data) {
++    thread *worker = data;
++    uint64_t now = time_us();
++    if (now < worker->stop_at) return (worker->stop_at - now + 999) / 1000;
++    aeStop(loop);
++    return AE_NOMORE;
++}
++
++static void record_unsent(connection *c) {
++    uint64_t sequence = c->sent;
++    uint64_t next = c->thread_next;
++    if (c->estimate <= c->sent) next += gen_next(c);
++    while (next < c->thread->send_end_at) {
++        timing_event(c, 'U', sequence++, next, 0, 0);
++        next += gen_next(c);
++    }
++}
+ 
+ static void handler(int sig) {
+     stop = 1;
+@@ -99,6 +130,18 @@ int main(int argc, char **argv) {
+         exit(1);
+     }
+ 
++    timing_prefix = getenv("KT2_LOG_PREFIX");
++    if (timing_prefix != NULL) {
++        const char *seed_arg = getenv("KT2_SEED");
++        const char *drain_arg = getenv("KT2_DRAIN_SEC");
++        timing_seed = seed_arg ? strtoull(seed_arg, NULL, 10) : 101;
++        drain_us = drain_arg ? strtoull(drain_arg, NULL, 10) * 1000000 : 0;
++        if (cfg.num_urls != 1 || cfg.dist != 1 || drain_us >= cfg.duration * 1000000) {
++            fputs("KT2 logging requires one URL, -D exp, and drain shorter than duration\n", stderr);
++            return 2;
++        }
++    }
++
+     thread *threads = zcalloc(cfg.num_urls * cfg.threads * sizeof(thread));
+     uint64_t connections = cfg.connections / cfg.threads;
+     uint64_t throughput = cfg.rate / cfg.threads;
+@@ -166,7 +209,14 @@ int main(int argc, char **argv) {
+             exit(1);
+         }
+ 
+-        uint64_t stop_at = time_us() + (cfg.duration * 1000000); // check timeout
++        uint64_t schedule_start = time_us();
++        uint64_t stop_at = schedule_start + cfg.duration * 1000000;
++        if (timing_prefix != NULL) {
++            struct timespec wall;
++            clock_gettime(CLOCK_REALTIME, &wall);
++            uint64_t wall_us = (uint64_t)wall.tv_sec * 1000000 + wall.tv_nsec / 1000;
++            printf("KT2_WINDOW %"PRIu64" %"PRIu64"\n", schedule_start, wall_us);
++        }
+ 
+         for (uint64_t id_thread = 0; id_thread < cfg.threads; id_thread++) {
+             uint64_t i = id_url * cfg.threads + id_thread;
+@@ -177,6 +227,8 @@ int main(int argc, char **argv) {
+             t->connections   = connections;
+             t->throughput    = throughput;
+             t->stop_at       = stop_at;
++            t->schedule_start = schedule_start;
++            t->send_end_at    = stop_at - drain_us;
+             t->complete      = 0;
+             t->sent          = 0;
+             t->monitored     = 0;
+@@ -398,6 +450,15 @@ void *thread_main(void *arg) {
+         script_request(thread->L, &request, &length);
+     }
+     thread->ff = NULL;
++    if (timing_prefix != NULL) {
++        char filename[4096];
++        int length = snprintf(filename, sizeof(filename), "%s.%"PRIu64".csv", timing_prefix, thread->tid);
++        if (length < 0 || length >= sizeof(filename) || (thread->timing = fopen(filename, "w")) == NULL) {
++            fputs("cannot open KT2 timing log\n", stderr);
++            exit(2);
++        }
++        setvbuf(thread->timing, NULL, _IOFBF, 1 << 20);
++    }
+ 
+     if ((cfg.print_realtime_latency) && ((thread->tid%cfg.threads) == 0)) {
+         char filename[50];
+@@ -424,7 +485,12 @@ void *thread_main(void *arg) {
+         c->estimate   = 0;
+         c->sent       = 0;
+         //Stagger connects 1 msec apart within thread
+-        uint64_t id = thread->tid * thread->connections + i;
++        c->id = thread->tid * thread->connections + i;
++        c->thread_next = thread->schedule_start + i * 1000;
++        c->schedule_rng.mat1 = 0xfa051f40;
++        c->schedule_rng.mat2 = 0xffd0fff4;
++        c->schedule_rng.tmat = UINT64_C(0x58d02ffeffbfffbc);
++        tinymt64_init(&c->schedule_rng, timing_seed + c->id);
+         aeCreateTimeEvent(loop, i, delayed_initial_connect, c, NULL);
+     }
+ 
+@@ -434,12 +500,23 @@ void *thread_main(void *arg) {
+     aeCreateTimeEvent(loop, calibrate_delay, calibrate, thread, NULL);
+     aeCreateTimeEvent(loop, timeout_delay, check_timeouts, thread, NULL);
+ 
++    if (thread->timing != NULL) {
++        uint64_t now = time_us();
++        aeCreateTimeEvent(loop, thread->stop_at > now ? (thread->stop_at - now) / 1000 : 0,
++                          stop_after_drain, thread, NULL);
++    }
+     thread->start = time_us();
+     /*aeMain does the job of processing the event loop that is initialized in the previous phase.*/
+     aeMain(loop);
+ 
+     aeDeleteEventLoop(loop);
+- 
++    if (thread->timing != NULL) {
++        for (uint64_t i = 0; i < thread->connections; i++) record_unsent(&thread->cs[i]);
++        if (fclose(thread->timing) != 0) {
++            fputs("cannot flush KT2 timing log\n", stderr);
++            exit(2);
++        }
++    }
+     zfree(thread->cs);
+ 
+     if (cfg.print_realtime_latency && (thread->tid % cfg.threads) == 0) fclose(thread->ff);
+@@ -482,6 +559,7 @@ static int reconnect_socket(thread *thread, connection *c) {
+     aeDeleteFileEvent(thread->loop, c->fd, AE_WRITABLE | AE_READABLE);
+     sock.close(c);
+     close(c->fd);
++    if (thread->timing != NULL) c->complete = c->sent;
+     printf("reconnect_socket\n");
+     return connect_socket(thread, c);
+ }
+@@ -489,7 +567,7 @@ static int reconnect_socket(thread *thread, connection *c) {
+ static int delayed_initial_connect(aeEventLoop *loop, long long id, void *data) {
+     connection* c = data;
+     c->thread_start = time_us();
+-    c->thread_next  = c->thread_start;
++    if (c->thread->timing == NULL) c->thread_next = c->thread_start;
+     connect_socket(c->thread, c);
+     return AE_NOMORE;
+ }
+@@ -629,13 +707,8 @@ uint64_t gen_zipf(connection *conn)
+ }
+ 
+ uint64_t gen_exp(connection *c) {
+-    double z;
+-    double exp_value;
+-    do {
+-        z = (double)rand()/RAND_MAX;
+-    } while ((z == 0) || (z == 1));
+-    exp_value = (-log(z)*(c->interval));
+-    return (uint64_t)(exp_value);
++    double z = tinymt64_generate_doubleOO(&c->schedule_rng);
++    return MAX(1, (uint64_t)(-log(z) * c->interval));
+ }
+ 
+ uint64_t gen_next(connection *c) {
+@@ -671,6 +744,7 @@ static uint64_t usec_to_next_send(connection *c) {
+ static int delay_request(aeEventLoop *loop, long long id, void *data) {
+     connection* c = data;
+     uint64_t time_usec_to_wait = usec_to_next_send(c);
++    if (c->thread->timing != NULL && c->thread_next >= c->thread->send_end_at) return AE_NOMORE;
+     if (time_usec_to_wait) {
+         return round((time_usec_to_wait / 1000.0L) + 0.5); /* don't send, wait */
+     }
+@@ -683,6 +757,9 @@ static int response_complete(http_parser *parser) {
+     thread *thread = c->thread;
+     uint64_t now = time_us();
+     int status = parser->status_code;
++    if (thread->timing != NULL && c->complete < c->sent && now < thread->stop_at) {
++        timing_event(c, 'R', c->complete, 0, now, status);
++    }
+ 
+     thread->complete++;
+     thread->requests++;
+@@ -705,7 +782,7 @@ static int response_complete(http_parser *parser) {
+ 
+     // Record if needed, either last in batch or all, depending in cfg:
+     if (cfg.record_all_responses) {
+-        assert(now > c->actual_latency_start[c->complete & MAXO] );
++        assert(now >= c->actual_latency_start[c->complete & MAXO] );
+         uint64_t actual_latency_timing = now - c->actual_latency_start[c->complete & MAXO];
+         hdr_record_value(thread->latency_histogram, actual_latency_timing);
+         hdr_record_value(thread->real_latency_histogram, actual_latency_timing);
+@@ -768,6 +845,10 @@ static void socket_writeable(aeEventLoop *loop, int fd, void *data, int mask) {
+     thread *thread = c->thread;
+     if (!c->written) {
+         uint64_t time_usec_to_wait = usec_to_next_send(c);
++        if (thread->timing != NULL && c->thread_next >= thread->send_end_at) {
++            aeDeleteFileEvent(loop, fd, AE_WRITABLE);
++            return;
++        }
+         if (time_usec_to_wait) {
+             int msec_to_wait = round((time_usec_to_wait / 1000.0L) + 0.5);
+ 
+@@ -795,6 +876,7 @@ static void socket_writeable(aeEventLoop *loop, int fd, void *data, int mask) {
+     if (!c->written) {
+         c->start = time_us();
+         c->actual_latency_start[c->sent & MAXO] = c->start;
++        timing_event(c, 'S', c->sent, c->thread_next, c->start, 0);
+         c->sent ++;
+     }
+     c->written += n;
+@@ -835,9 +917,9 @@ static void socket_readable(aeEventLoop *loop, int fd, void *data, int mask) {
+ }
+ 
+ static uint64_t time_us() {
+-    struct timeval t;
+-    gettimeofday(&t, NULL);
+-    return (t.tv_sec * 1000000) + t.tv_usec;
++    struct timespec ts;
++    clock_gettime(CLOCK_MONOTONIC, &ts);
++    return (uint64_t)ts.tv_sec * 1000000 + ts.tv_nsec / 1000;
+ }
+ 
+ static char *copy_url_part(char *url, struct http_parser_url *parts, enum http_parser_url_fields field) {
+diff --git a/src/wrk.h b/src/wrk.h
+index df884a3..a6d833a 100644
+--- a/src/wrk.h
++++ b/src/wrk.h
+@@ -55,6 +55,9 @@ typedef struct {
+     errors errors;
+     struct connection *cs;
+     FILE* ff;
++    FILE *timing;
++    uint64_t schedule_start;
++    uint64_t send_end_at;
+ } thread;
+ 
+ typedef struct {
+@@ -78,6 +81,8 @@ typedef struct connection {
+     uint64_t complete;
+     uint64_t thread_start;
+     uint64_t thread_next;
++    uint64_t id;
++    tinymt64_t schedule_rng;
+     uint64_t start;
+     char *request;
+     size_t length;

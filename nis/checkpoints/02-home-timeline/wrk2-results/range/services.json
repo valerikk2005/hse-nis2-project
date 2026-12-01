@@ -1,0 +1,132 @@
+{
+  "user-timeline-service": {
+    "image": "sha256:a845266e98ce15d204ee7b98d41a2a95820af525013ce70f14104f5b9b5e92b6",
+    "cpuset": "0-1",
+    "cpu_stat": "/sys/fs/cgroup/docker/2cda47cab47d9e775b3b4e52c2c829c6120cfcf5e2b911d4a1033503db52835e/cpu.stat"
+  },
+  "url-shorten-service": {
+    "image": "sha256:a845266e98ce15d204ee7b98d41a2a95820af525013ce70f14104f5b9b5e92b6",
+    "cpuset": "0-1",
+    "cpu_stat": "/sys/fs/cgroup/docker/fafe3a3034871721a8743568e3a2f2ee4dd95a607f4808ca03cc2c291860384e/cpu.stat"
+  },
+  "user-service": {
+    "image": "sha256:a845266e98ce15d204ee7b98d41a2a95820af525013ce70f14104f5b9b5e92b6",
+    "cpuset": "0-1",
+    "cpu_stat": "/sys/fs/cgroup/docker/72af99e25633ba80d387b49cf79669b54fb403f7b7cd43773577320cb1b4a750/cpu.stat"
+  },
+  "media-service": {
+    "image": "sha256:a845266e98ce15d204ee7b98d41a2a95820af525013ce70f14104f5b9b5e92b6",
+    "cpuset": "0-1",
+    "cpu_stat": "/sys/fs/cgroup/docker/2a08c81ef61e3af90c0c771db8ab6da70a02a52013fba94b3f526c5ed4c20cd0/cpu.stat"
+  },
+  "post-storage-service": {
+    "image": "sha256:a845266e98ce15d204ee7b98d41a2a95820af525013ce70f14104f5b9b5e92b6",
+    "cpuset": "0-1",
+    "cpu_stat": "/sys/fs/cgroup/docker/d39cd52d3a209d868f51104dd7e6d7993b14c18604dbce1f12ea34fafee965c0/cpu.stat"
+  },
+  "unique-id-service": {
+    "image": "sha256:a845266e98ce15d204ee7b98d41a2a95820af525013ce70f14104f5b9b5e92b6",
+    "cpuset": "0-1",
+    "cpu_stat": "/sys/fs/cgroup/docker/bf9957877c6512308101b08850a180275b1abca5e964dcf349b4f0fab9cea79c/cpu.stat"
+  },
+  "social-graph-service": {
+    "image": "sha256:a845266e98ce15d204ee7b98d41a2a95820af525013ce70f14104f5b9b5e92b6",
+    "cpuset": "0-1",
+    "cpu_stat": "/sys/fs/cgroup/docker/a30243beaca74548fd8d3dee0ad85829007d529db26a793f17c164f85df751e0/cpu.stat"
+  },
+  "nginx-thrift": {
+    "image": "sha256:6c295fda3c2f6b941d85ebf16421bafac0dcf72450c96f53a2d031b29d8c81ef",
+    "cpuset": "0-1",
+    "cpu_stat": "/sys/fs/cgroup/docker/af8e782f3738088ef9bd4341179bc34bdba7ef9861d0271eed586a1d7ff14ba6/cpu.stat"
+  },
+  "compose-post-service": {
+    "image": "sha256:a845266e98ce15d204ee7b98d41a2a95820af525013ce70f14104f5b9b5e92b6",
+    "cpuset": "0-1",
+    "cpu_stat": "/sys/fs/cgroup/docker/708acd6cd99d0f5ac4e56469197f9b1a60fc0ce33d0f8443c1704ec118a23456/cpu.stat"
+  },
+  "home-timeline-service": {
+    "image": "sha256:a845266e98ce15d204ee7b98d41a2a95820af525013ce70f14104f5b9b5e92b6",
+    "cpuset": "0-1",
+    "cpu_stat": "/sys/fs/cgroup/docker/e8997c593e27b34495da6e385c798e4190af38098be50d6fcea34e3526d9e727/cpu.stat"
+  },
+  "text-service": {
+    "image": "sha256:a845266e98ce15d204ee7b98d41a2a95820af525013ce70f14104f5b9b5e92b6",
+    "cpuset": "0-1",
+    "cpu_stat": "/sys/fs/cgroup/docker/a7e4099771eaf28a2f17c54b54f07861dffcaad0e3bd500bf1e0e15385153d54/cpu.stat"
+  },
+  "user-mention-service": {
+    "image": "sha256:a845266e98ce15d204ee7b98d41a2a95820af525013ce70f14104f5b9b5e92b6",
+    "cpuset": "0-1",
+    "cpu_stat": "/sys/fs/cgroup/docker/04b134c5395893e0bfe8fa22131757c3330c8a33b0cf478ba54f9ec37000b18a/cpu.stat"
+  },
+  "social-graph-redis": {
+    "image": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+    "cpuset": "0-1",
+    "cpu_stat": "/sys/fs/cgroup/docker/c39948766f01911707d7a6519d114d04af1e0ea1ffd99258536cc3583e0242ad/cpu.stat"
+  },
+  "user-memcached": {
+    "image": "sha256:084fb554292d1447bc2c68b80c2331b98834514f56c866bc21a61be3c2ee376d",
+    "cpuset": "0-1",
+    "cpu_stat": "/sys/fs/cgroup/docker/88b606d16fcd9c2b6090644ca6a5c19c2458c244ad7d4df43c6bce0d2bfe2c17/cpu.stat"
+  },
+  "post-storage-memcached": {
+    "image": "sha256:084fb554292d1447bc2c68b80c2331b98834514f56c866bc21a61be3c2ee376d",
+    "cpuset": "0-1",
+    "cpu_stat": "/sys/fs/cgroup/docker/81bf8106e6e8d1d730a829c7eb19392df7f5c330e6ba2af464d4b236cb34930b/cpu.stat"
+  },
+  "url-shorten-memcached": {
+    "image": "sha256:084fb554292d1447bc2c68b80c2331b98834514f56c866bc21a61be3c2ee376d",
+    "cpuset": "0-1",
+    "cpu_stat": "/sys/fs/cgroup/docker/a36ce8ecb669f1b99cdc2490ee544ee63895854f7b43936535ebac5d3bd0d887/cpu.stat"
+  },
+  "home-timeline-redis": {
+    "image": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+    "cpuset": "0-1",
+    "cpu_stat": "/sys/fs/cgroup/docker/f9c0db7833a3dc79fe892b1926cc6c7e5fa9b1bed0246e3f7905dd3b6453b81d/cpu.stat"
+  },
+  "media-memcached": {
+    "image": "sha256:084fb554292d1447bc2c68b80c2331b98834514f56c866bc21a61be3c2ee376d",
+    "cpuset": "0-1",
+    "cpu_stat": "/sys/fs/cgroup/docker/a92d69a8e593d3d6e4591070197f05fbad355dab29f6f5669440edd0f5573fff/cpu.stat"
+  },
+  "user-timeline-redis": {
+    "image": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+    "cpuset": "0-1",
+    "cpu_stat": "/sys/fs/cgroup/docker/808d04f373a6848be30fee2ca2658fca415eaa3d2015da5f61008cdacdff5fd3/cpu.stat"
+  },
+  "social-graph-mongodb": {
+    "image": "sha256:6efa052039903e731e4a5550c68a13c4869ddc93742c716332883fd9c77eb79b",
+    "cpuset": "0-1",
+    "cpu_stat": "/sys/fs/cgroup/docker/be99ceaab7c7ed9b1e5da9e581b55514dc991ef3b5eff7b6af68dd942ac64ae8/cpu.stat"
+  },
+  "jaeger-agent": {
+    "image": "sha256:836e9b69c88afbedf7683ea7162e179de63b1f981662e83f5ebb68badadc710f",
+    "cpuset": "2",
+    "cpu_stat": "/sys/fs/cgroup/docker/0304edd36d1b74b87e2f7a84abb5bf5ed380e998808a8ef2b06f5c93680af58c/cpu.stat"
+  },
+  "media-mongodb": {
+    "image": "sha256:6efa052039903e731e4a5550c68a13c4869ddc93742c716332883fd9c77eb79b",
+    "cpuset": "0-1",
+    "cpu_stat": "/sys/fs/cgroup/docker/402d581c8cd1fe057fa6f9791f414a554aa7290afe5418a3f8028e08b01f7e91/cpu.stat"
+  },
+  "post-storage-mongodb": {
+    "image": "sha256:6efa052039903e731e4a5550c68a13c4869ddc93742c716332883fd9c77eb79b",
+    "cpuset": "0-1",
+    "cpu_stat": "/sys/fs/cgroup/docker/fcb188f652b71833336904dfcfc99180bd29ea960ef1307107674941100064b9/cpu.stat"
+  },
+  "user-timeline-mongodb": {
+    "image": "sha256:6efa052039903e731e4a5550c68a13c4869ddc93742c716332883fd9c77eb79b",
+    "cpuset": "0-1",
+    "cpu_stat": "/sys/fs/cgroup/docker/63ff8d9b69610aa206d1eaf062707f1edeb1b5b44a53844b300964799488097f/cpu.stat"
+  },
+  "user-mongodb": {
+    "image": "sha256:6efa052039903e731e4a5550c68a13c4869ddc93742c716332883fd9c77eb79b",
+    "cpuset": "0-1",
+    "cpu_stat": "/sys/fs/cgroup/docker/cd66a79c5b44778133bc34008e98771028241627d33db5eed8263a21fbca7303/cpu.stat"
+  },
+  "url-shorten-mongodb": {
+    "image": "sha256:6efa052039903e731e4a5550c68a13c4869ddc93742c716332883fd9c77eb79b",
+    "cpuset": "0-1",
+    "cpu_stat": "/sys/fs/cgroup/docker/601b3e67c7a85cf017f4cb42dae579754ed0feb7311c8f80a8fce668d78ad503/cpu.stat"
+  }
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "rate": 300,
+    "repeats": 1,
+    "sustained": 1,
+    "median_success_rps": 301.7333,
+    "median_p99_ms": 3.396,
+    "p99_range_ms": [
+      3.396,
+      3.396
+    ],
+    "stable_tail_factor_range": [
+      1.0,
+      1.0
+    ]
+  }
+]

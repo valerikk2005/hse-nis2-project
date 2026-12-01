@@ -143,7 +143,8 @@ def main():
     fraction = args.sample_fraction
     if fraction is not None and (not args.full_window or not 0 < fraction <= 1):
         parser.error("--sample-fraction requires --full-window and a value in (0, 1]")
-    steps = json.loads((args.results / "summary.json").read_text(encoding="utf-8"))
+    summary = json.loads((args.results / "summary.json").read_text(encoding="utf-8"))
+    steps = [summary] if isinstance(summary, dict) else summary
     by_rate = {step["target_rps"]: step for step in steps}
     rate = args.rate if args.rate is not None else max(by_rate)
     if rate not in by_rate:

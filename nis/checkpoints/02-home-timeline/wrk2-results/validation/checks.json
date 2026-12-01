@@ -1,0 +1,102 @@
+{
+  "known_delay_ms": 10,
+  "delay": {
+    "target_rps": 200,
+    "duration_s": 10,
+    "window_start_unix_us": 1796120854765845,
+    "planned": 1945,
+    "sent": 1945,
+    "completed": 1945,
+    "success": 1945,
+    "non_2xx": 0,
+    "unsent": 0,
+    "unfinished": 0,
+    "success_rps_scheduled_cohort": 194.5,
+    "success_rps_in_window": 194.2,
+    "latency_ms": {
+      "mean": 11.3017,
+      "p50": 11.129,
+      "p95": 12.462,
+      "p99": 15.798
+    },
+    "dispatch_delay_ms": {
+      "mean": 1.1901,
+      "p50": 1.123,
+      "p95": 2.439,
+      "p99": 3.255
+    },
+    "first_half_ms": {
+      "mean": 11.3188,
+      "p50": 11.14,
+      "p95": 12.548,
+      "p99": 15.786
+    },
+    "second_half_ms": {
+      "mean": 11.2845,
+      "p50": 11.124,
+      "p95": 12.374,
+      "p99": 17.169
+    },
+    "pending_at_window_end": 3,
+    "pending_slope_per_s": -0.1091,
+    "sustained": true,
+    "seed": 101,
+    "wrk2_cpu_s": 0.304
+  },
+  "http_503": {
+    "target_rps": 100,
+    "duration_s": 3,
+    "window_start_unix_us": 1796120867834703,
+    "planned": 287,
+    "sent": 287,
+    "completed": 287,
+    "success": 0,
+    "non_2xx": 287,
+    "unsent": 0,
+    "unfinished": 0,
+    "success_rps_scheduled_cohort": 0.0,
+    "success_rps_in_window": 0.0,
+    "latency_ms": null,
+    "dispatch_delay_ms": {
+      "mean": 1.4761,
+      "p50": 1.344,
+      "p95": 3.043,
+      "p99": 3.793
+    },
+    "first_half_ms": null,
+    "second_half_ms": null,
+    "pending_at_window_end": 0,
+    "pending_slope_per_s": 0.0,
+    "sustained": false,
+    "seed": 101,
+    "wrk2_cpu_s": 0.072
+  },
+  "no_response_in_drain": {
+    "target_rps": 100,
+    "duration_s": 3,
+    "window_start_unix_us": 1796120872866699,
+    "planned": 287,
+    "sent": 287,
+    "completed": 0,
+    "success": 0,
+    "non_2xx": 0,
+    "unsent": 0,
+    "unfinished": 287,
+    "success_rps_scheduled_cohort": 0.0,
+    "success_rps_in_window": 0.0,
+    "latency_ms": null,
+    "dispatch_delay_ms": {
+      "mean": 1.903,
+      "p50": 1.655,
+      "p95": 4.332,
+      "p99": 6.216
+    },
+    "first_half_ms": null,
+    "second_half_ms": null,
+    "pending_at_window_end": 287,
+    "pending_slope_per_s": 100.0,
+    "sustained": false,
+    "seed": 101,
+    "wrk2_cpu_s": 0.071
+  }
+}

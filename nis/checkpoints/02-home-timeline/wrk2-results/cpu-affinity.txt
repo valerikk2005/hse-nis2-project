@@ -1,0 +1,52 @@
+2cda47cab47d
+fafe3a303487
+72af99e25633
+2a08c81ef61e
+d39cd52d3a20
+bf9957877c65
+a30243beaca7
+af8e782f3738
+708acd6cd99d
+e8997c593e27
+a7e4099771ea
+04b134c53958
+c39948766f01
+88b606d16fcd
+81bf8106e6e8
+a36ce8ecb669
+f9c0db7833a3
+a92d69a8e593
+808d04f373a6
+be99ceaab7c7
+402d581c8cd1
+fcb188f652b7
+63ff8d9b6961
+cd66a79c5b44
+601b3e67c7a8
+08a1dcec181a
+/nis-kt2-home-user-timeline-service-1 0-1
+/nis-kt2-home-url-shorten-service-1 0-1
+/nis-kt2-home-user-service-1 0-1
+/nis-kt2-home-media-service-1 0-1
+/nis-kt2-home-post-storage-service-1 0-1
+/nis-kt2-home-unique-id-service-1 0-1
+/nis-kt2-home-social-graph-service-1 0-1
+/nis-kt2-home-nginx-thrift-1 0-1
+/nis-kt2-home-compose-post-service-1 0-1
+/nis-kt2-home-home-timeline-service-1 0-1
+/nis-kt2-home-text-service-1 0-1
+/nis-kt2-home-user-mention-service-1 0-1
+/nis-kt2-home-social-graph-redis-1 0-1
+/nis-kt2-home-user-memcached-1 0-1
+/nis-kt2-home-post-storage-memcached-1 0-1
+/nis-kt2-home-url-shorten-memcached-1 0-1
+/nis-kt2-home-home-timeline-redis-1 0-1
+/nis-kt2-home-media-memcached-1 0-1
+/nis-kt2-home-user-timeline-redis-1 0-1
+/nis-kt2-home-social-graph-mongodb-1 0-1
+/nis-kt2-home-media-mongodb-1 0-1
+/nis-kt2-home-post-storage-mongodb-1 0-1
+/nis-kt2-home-user-timeline-mongodb-1 0-1
+/nis-kt2-home-user-mongodb-1 0-1
+/nis-kt2-home-url-shorten-mongodb-1 0-1
+/nis-kt2-home-jaeger-agent-1 2

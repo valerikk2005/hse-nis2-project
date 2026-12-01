@@ -1,0 +1,518 @@
+[
+  {
+    "target_rps": 5400,
+    "duration_s": 120,
+    "window_start_unix_us": 1796121289617391,
+    "planned": 649143,
+    "sent": 649143,
+    "completed": 465652,
+    "success": 465652,
+    "non_2xx": 0,
+    "unsent": 0,
+    "unfinished": 183491,
+    "success_rps_scheduled_cohort": 3880.4333,
+    "success_rps_in_window": 3392.5917,
+    "latency_ms": {
+      "mean": 28915.0486,
+      "p50": 28169.708,
+      "p95": 57202.316,
+      "p99": 62396.399
+    },
+    "dispatch_delay_ms": {
+      "mean": 0.7185,
+      "p50": 0.678,
+      "p95": 1.503,
+      "p99": 1.854
+    },
+    "first_half_ms": {
+      "mean": 27073.968,
+      "p50": 26981.621,
+      "p95": 49287.162,
+      "p99": 54618.853
+    },
+    "second_half_ms": {
+      "mean": 33129.6497,
+      "p50": 42899.419,
+      "p95": 61647.235,
+      "p99": 64119.233
+    },
+    "pending_at_window_end": 242032,
+    "pending_slope_per_s": 1751.9735,
+    "sustained": false,
+    "seed": 101,
+    "wrk2_cpu_s": 11.421
+  },
+  {
+    "target_rps": 300,
+    "duration_s": 120,
+    "window_start_unix_us": 1796121466998377,
+    "planned": 36066,
+    "sent": 36066,
+    "completed": 36066,
+    "success": 36066,
+    "non_2xx": 0,
+    "unsent": 0,
+    "unfinished": 0,
+    "success_rps_scheduled_cohort": 300.55,
+    "success_rps_in_window": 300.5333,
+    "latency_ms": {
+      "mean": 1.472,
+      "p50": 1.346,
+      "p95": 2.328,
+      "p99": 3.232
+    },
+    "dispatch_delay_ms": {
+      "mean": 1.027,
+      "p50": 0.972,
+      "p95": 2.07,
+      "p99": 2.867
+    },
+    "first_half_ms": {
+      "mean": 1.4834,
+      "p50": 1.354,
+      "p95": 2.332,
+      "p99": 3.279
+    },
+    "second_half_ms": {
+      "mean": 1.4607,
+      "p50": 1.338,
+      "p95": 2.325,
+      "p99": 3.181
+    },
+    "pending_at_window_end": 2,
+    "pending_slope_per_s": 0.0029,
+    "sustained": true,
+    "seed": 303,
+    "wrk2_cpu_s": 2.535
+  },
+  {
+    "target_rps": 300,
+    "duration_s": 120,
+    "window_start_unix_us": 1796121642168745,
+    "planned": 36049,
+    "sent": 36049,
+    "completed": 36049,
+    "success": 36049,
+    "non_2xx": 0,
+    "unsent": 0,
+    "unfinished": 0,
+    "success_rps_scheduled_cohort": 300.4083,
+    "success_rps_in_window": 300.4083,
+    "latency_ms": {
+      "mean": 1.4719,
+      "p50": 1.352,
+      "p95": 2.339,
+      "p99": 3.254
+    },
+    "dispatch_delay_ms": {
+      "mean": 1.0329,
+      "p50": 0.977,
+      "p95": 2.081,
+      "p99": 2.845
+    },
+    "first_half_ms": {
+      "mean": 1.4652,
+      "p50": 1.345,
+      "p95": 2.328,
+      "p99": 3.267
+    },
+    "second_half_ms": {
+      "mean": 1.4786,
+      "p50": 1.362,
+      "p95": 2.345,
+      "p99": 3.245
+    },
+    "pending_at_window_end": 0,
+    "pending_slope_per_s": -0.0004,
+    "sustained": true,
+    "seed": 101,
+    "wrk2_cpu_s": 2.465
+  },
+  {
+    "target_rps": 1800,
+    "duration_s": 120,
+    "window_start_unix_us": 1796121817367293,
+    "planned": 216891,
+    "sent": 216891,
+    "completed": 216891,
+    "success": 216891,
+    "non_2xx": 0,
+    "unsent": 0,
+    "unfinished": 0,
+    "success_rps_scheduled_cohort": 1807.425,
+    "success_rps_in_window": 1807.4083,
+    "latency_ms": {
+      "mean": 1.2715,
+      "p50": 0.888,
+      "p95": 2.099,
+      "p99": 3.234
+    },
+    "dispatch_delay_ms": {
+      "mean": 0.8173,
+      "p50": 0.762,
+      "p95": 1.734,
+      "p99": 2.077
+    },
+    "first_half_ms": {
+      "mean": 1.5282,
+      "p50": 0.917,
+      "p95": 2.216,
+      "p99": 3.997
+    },
+    "second_half_ms": {
+      "mean": 1.0156,
+      "p50": 0.861,
+      "p95": 1.99,
+      "p99": 2.819
+    },
+    "pending_at_window_end": 2,
+    "pending_slope_per_s": -0.0005,
+    "sustained": true,
+    "seed": 303,
+    "wrk2_cpu_s": 6.395
+  },
+  {
+    "target_rps": 1800,
+    "duration_s": 120,
+    "window_start_unix_us": 1796121993038149,
+    "planned": 215817,
+    "sent": 215817,
+    "completed": 215817,
+    "success": 215817,
+    "non_2xx": 0,
+    "unsent": 0,
+    "unfinished": 0,
+    "success_rps_scheduled_cohort": 1798.475,
+    "success_rps_in_window": 1798.4667,
+    "latency_ms": {
+      "mean": 1.0452,
+      "p50": 0.863,
+      "p95": 2.001,
+      "p99": 2.831
+    },
+    "dispatch_delay_ms": {
+      "mean": 0.8216,
+      "p50": 0.767,
+      "p95": 1.745,
+      "p99": 2.079
+    },
+    "first_half_ms": {
+      "mean": 1.0713,
+      "p50": 0.863,
+      "p95": 2.008,
+      "p99": 2.857
+    },
+    "second_half_ms": {
+      "mean": 1.0191,
+      "p50": 0.863,
+      "p95": 1.993,
+      "p99": 2.804
+    },
+    "pending_at_window_end": 1,
+    "pending_slope_per_s": -0.0058,
+    "sustained": true,
+    "seed": 101,
+    "wrk2_cpu_s": 6.27
+  },
+  {
+    "target_rps": 3600,
+    "duration_s": 120,
+    "window_start_unix_us": 1796122168729302,
+    "planned": 432771,
+    "sent": 432771,
+    "completed": 432771,
+    "success": 432771,
+    "non_2xx": 0,
+    "unsent": 0,
+    "unfinished": 0,
+    "success_rps_scheduled_cohort": 3606.425,
+    "success_rps_in_window": 3606.2,
+    "latency_ms": {
+      "mean": 5.745,
+      "p50": 2.831,
+      "p95": 12.007,
+      "p99": 53.813
+    },
+    "dispatch_delay_ms": {
+      "mean": 0.6988,
+      "p50": 0.665,
+      "p95": 1.448,
+      "p99": 1.78
+    },
+    "first_half_ms": {
+      "mean": 7.4601,
+      "p50": 2.762,
+      "p95": 13.803,
+      "p99": 172.747
+    },
+    "second_half_ms": {
+      "mean": 4.0322,
+      "p50": 2.897,
+      "p95": 10.935,
+      "p99": 19.07
+    },
+    "pending_at_window_end": 27,
+    "pending_slope_per_s": -0.2288,
+    "sustained": true,
+    "seed": 101,
+    "wrk2_cpu_s": 8.747
+  },
+  {
+    "target_rps": 5400,
+    "duration_s": 120,
+    "window_start_unix_us": 1796122345080842,
+    "planned": 646964,
+    "sent": 646964,
+    "completed": 450688,
+    "success": 450688,
+    "non_2xx": 0,
+    "unsent": 0,
+    "unfinished": 196276,
+    "success_rps_scheduled_cohort": 3755.7333,
+    "success_rps_in_window": 3286.0333,
+    "latency_ms": {
+      "mean": 31882.2692,
+      "p50": 29063.686,
+      "p95": 56265.905,
+      "p99": 61290.649
+    },
+    "dispatch_delay_ms": {
+      "mean": 0.7086,
+      "p50": 0.675,
+      "p95": 1.468,
+      "p99": 1.787
+    },
+    "first_half_ms": {
+      "mean": 28616.4219,
+      "p50": 26596.296,
+      "p95": 51646.458,
+      "p99": 55493.842
+    },
+    "second_half_ms": {
+      "mean": 40262.5941,
+      "p50": 43927.712,
+      "p95": 60545.666,
+      "p99": 62874.887
+    },
+    "pending_at_window_end": 252640,
+    "pending_slope_per_s": 1821.3058,
+    "sustained": false,
+    "seed": 202,
+    "wrk2_cpu_s": 12.053
+  },
+  {
+    "target_rps": 5400,
+    "duration_s": 120,
+    "window_start_unix_us": 1796122522561368,
+    "planned": 646113,
+    "sent": 646113,
+    "completed": 445917,
+    "success": 445917,
+    "non_2xx": 0,
+    "unsent": 0,
+    "unfinished": 200196,
+    "success_rps_scheduled_cohort": 3715.975,
+    "success_rps_in_window": 3243.8417,
+    "latency_ms": {
+      "mean": 32160.3204,
+      "p50": 29607.608,
+      "p95": 60171.311,
+      "p99": 68820.977
+    },
+    "dispatch_delay_ms": {
+      "mean": 0.7099,
+      "p50": 0.676,
+      "p95": 1.47,
+      "p99": 1.791
+    },
+    "first_half_ms": {
+      "mean": 29428.1386,
+      "p50": 24972.231,
+      "p95": 60618.85,
+      "p99": 66431.108
+    },
+    "second_half_ms": {
+      "mean": 39413.0285,
+      "p50": 42718.899,
+      "p95": 54973.803,
+      "p99": 70872.719
+    },
+    "pending_at_window_end": 256852,
+    "pending_slope_per_s": 1849.5176,
+    "sustained": false,
+    "seed": 303,
+    "wrk2_cpu_s": 11.76
+  },
+  {
+    "target_rps": 3600,
+    "duration_s": 120,
+    "window_start_unix_us": 1796122699890601,
+    "planned": 432103,
+    "sent": 432103,
+    "completed": 432103,
+    "success": 432103,
+    "non_2xx": 0,
+    "unsent": 0,
+    "unfinished": 0,
+    "success_rps_scheduled_cohort": 3600.8583,
+    "success_rps_in_window": 3516.1167,
+    "latency_ms": {
+      "mean": 1619.7473,
+      "p50": 563.914,
+      "p95": 6186.303,
+      "p99": 8103.678
+    },
+    "dispatch_delay_ms": {
+      "mean": 0.7941,
+      "p50": 0.678,
+      "p95": 1.489,
+      "p99": 1.858
+    },
+    "first_half_ms": {
+      "mean": 593.7675,
+      "p50": 219.113,
+      "p95": 2160.604,
+      "p99": 2846.623
+    },
+    "second_half_ms": {
+      "mean": 2645.8648,
+      "p50": 2154.102,
+      "p95": 7049.441,
+      "p99": 8732.942
+    },
+    "pending_at_window_end": 10169,
+    "pending_slope_per_s": 114.7838,
+    "sustained": false,
+    "seed": 202,
+    "wrk2_cpu_s": 10.1
+  },
+  {
+    "target_rps": 300,
+    "duration_s": 120,
+    "window_start_unix_us": 1796122876423190,
+    "planned": 36070,
+    "sent": 36070,
+    "completed": 36070,
+    "success": 36070,
+    "non_2xx": 0,
+    "unsent": 0,
+    "unfinished": 0,
+    "success_rps_scheduled_cohort": 300.5833,
+    "success_rps_in_window": 300.5833,
+    "latency_ms": {
+      "mean": 1.4125,
+      "p50": 1.276,
+      "p95": 2.164,
+      "p99": 2.994
+    },
+    "dispatch_delay_ms": {
+      "mean": 0.8867,
+      "p50": 0.869,
+      "p95": 1.715,
+      "p99": 2.086
+    },
+    "first_half_ms": {
+      "mean": 1.3919,
+      "p50": 1.283,
+      "p95": 2.164,
+      "p99": 2.925
+    },
+    "second_half_ms": {
+      "mean": 1.4331,
+      "p50": 1.267,
+      "p95": 2.164,
+      "p99": 3.123
+    },
+    "pending_at_window_end": 0,
+    "pending_slope_per_s": 0.0057,
+    "sustained": true,
+    "seed": 202,
+    "wrk2_cpu_s": 2.637
+  },
+  {
+    "target_rps": 3600,
+    "duration_s": 120,
+    "window_start_unix_us": 1796123051647763,
+    "planned": 431676,
+    "sent": 431676,
+    "completed": 431676,
+    "success": 431676,
+    "non_2xx": 0,
+    "unsent": 0,
+    "unfinished": 0,
+    "success_rps_scheduled_cohort": 3597.3,
+    "success_rps_in_window": 3596.6083,
+    "latency_ms": {
+      "mean": 16.3957,
+      "p50": 5.81,
+      "p95": 62.451,
+      "p99": 196.087
+    },
+    "dispatch_delay_ms": {
+      "mean": 0.7007,
+      "p50": 0.667,
+      "p95": 1.436,
+      "p99": 1.75
+    },
+    "first_half_ms": {
+      "mean": 21.0024,
+      "p50": 5.944,
+      "p95": 94.401,
+      "p99": 278.213
+    },
+    "second_half_ms": {
+      "mean": 11.7693,
+      "p50": 5.685,
+      "p95": 44.161,
+      "p99": 90.083
+    },
+    "pending_at_window_end": 83,
+    "pending_slope_per_s": -0.1221,
+    "sustained": true,
+    "seed": 303,
+    "wrk2_cpu_s": 9.279
+  },
+  {
+    "target_rps": 1800,
+    "duration_s": 120,
+    "window_start_unix_us": 1796123228022228,
+    "planned": 215904,
+    "sent": 215904,
+    "completed": 215904,
+    "success": 215904,
+    "non_2xx": 0,
+    "unsent": 0,
+    "unfinished": 0,
+    "success_rps_scheduled_cohort": 1799.2,
+    "success_rps_in_window": 1799.1917,
+    "latency_ms": {
+      "mean": 1.1259,
+      "p50": 0.888,
+      "p95": 2.065,
+      "p99": 3.003
+    },
+    "dispatch_delay_ms": {
+      "mean": 0.8133,
+      "p50": 0.76,
+      "p95": 1.721,
+      "p99": 2.052
+    },
+    "first_half_ms": {
+      "mean": 1.2049,
+      "p50": 0.886,
+      "p95": 2.087,
+      "p99": 3.173
+    },
+    "second_half_ms": {
+      "mean": 1.0466,
+      "p50": 0.89,
+      "p95": 2.048,
+      "p99": 2.85
+    },
+    "pending_at_window_end": 1,
+    "pending_slope_per_s": 0.0017,
+    "sustained": true,
+    "seed": 202,
+    "wrk2_cpu_s": 6.419
+  }
+]

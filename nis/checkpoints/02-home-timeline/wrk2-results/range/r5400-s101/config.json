@@ -1,0 +1,28 @@
+{
+  "command": [
+    "taskset",
+    "-c",
+    "3",
+    "/tmp/nis-kt2-wrk2/wrk",
+    "-t",
+    "2",
+    "-c",
+    "100",
+    "-D",
+    "exp",
+    "-L",
+    "-r",
+    "-d",
+    "35s",
+    "-R",
+    "5400",
+    "-s",
+    "/private/tmp/nis-kt2-runtime.iun6yu/load-scripts/wrk2/read-home.lua",
+    "http://127.0.0.1:18080/wrk2-api/home-timeline/read"
+  ],
+  "warmup_s": 10,
+  "duration_s": 15,
+  "drain_s": 10,
+  "seed": 101,
+  "target_rps": 5400
+}
