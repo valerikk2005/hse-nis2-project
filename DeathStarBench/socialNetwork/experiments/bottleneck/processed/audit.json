@@ -1,0 +1,1499 @@
+[
+  {
+    "case": "connections128",
+    "rate": 1792,
+    "sent": 71552,
+    "completed": 71552,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 71552
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "connections16",
+    "rate": 1792,
+    "sent": 71672,
+    "completed": 71672,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 71672
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r1-base",
+    "rate": 1280,
+    "sent": 51136,
+    "completed": 51136,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 51136
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r1-base",
+    "rate": 1792,
+    "sent": 71616,
+    "completed": 71616,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 71616
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r1-base",
+    "rate": 256,
+    "sent": 10176,
+    "completed": 10176,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 10176
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r1-nginx3",
+    "rate": 1280,
+    "sent": 51136,
+    "completed": 51136,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 51136
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r1-nginx3",
+    "rate": 1792,
+    "sent": 71616,
+    "completed": 71616,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 71616
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r1-nginx3",
+    "rate": 256,
+    "sent": 10176,
+    "completed": 10176,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 10176
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r1-user2",
+    "rate": 1280,
+    "sent": 51136,
+    "completed": 51136,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 51136
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r1-user2",
+    "rate": 1792,
+    "sent": 71616,
+    "completed": 71616,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 71616
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r1-user2",
+    "rate": 256,
+    "sent": 10176,
+    "completed": 10176,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 10176
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r2-base",
+    "rate": 1280,
+    "sent": 51136,
+    "completed": 51136,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 51136
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r2-base",
+    "rate": 1792,
+    "sent": 71616,
+    "completed": 71616,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 71616
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r2-base",
+    "rate": 256,
+    "sent": 10176,
+    "completed": 10176,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 10176
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r2-nginx3",
+    "rate": 1280,
+    "sent": 51136,
+    "completed": 51136,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 51136
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r2-nginx3",
+    "rate": 1792,
+    "sent": 71616,
+    "completed": 71616,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 71616
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r2-nginx3",
+    "rate": 256,
+    "sent": 10176,
+    "completed": 10176,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 10176
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r2-user2",
+    "rate": 1280,
+    "sent": 51136,
+    "completed": 51136,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 51136
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r2-user2",
+    "rate": 1792,
+    "sent": 71616,
+    "completed": 71616,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 71616
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r2-user2",
+    "rate": 256,
+    "sent": 10112,
+    "completed": 10112,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 10112
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r3-base",
+    "rate": 1280,
+    "sent": 51136,
+    "completed": 51136,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 51136
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r3-base",
+    "rate": 1792,
+    "sent": 71616,
+    "completed": 71616,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 71616
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r3-base",
+    "rate": 256,
+    "sent": 10176,
+    "completed": 10176,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 10176
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r3-nginx3",
+    "rate": 1280,
+    "sent": 50817,
+    "completed": 50817,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 50817
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r3-nginx3",
+    "rate": 1792,
+    "sent": 71616,
+    "completed": 71616,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 71616
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r3-nginx3",
+    "rate": 256,
+    "sent": 10176,
+    "completed": 10176,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 10176
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r3-user2",
+    "rate": 1280,
+    "sent": 51136,
+    "completed": 51136,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 51136
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r3-user2",
+    "rate": 1792,
+    "sent": 71168,
+    "completed": 71168,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 71168
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "empty-r3-user2",
+    "rate": 256,
+    "sent": 10176,
+    "completed": 10176,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 10176
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "filled-r1-base",
+    "rate": 768,
+    "sent": 30464,
+    "completed": 30464,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 30464
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "filled-r1-post2",
+    "rate": 768,
+    "sent": 30656,
+    "completed": 30656,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 30656
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "filled-r2-base",
+    "rate": 768,
+    "sent": 30656,
+    "completed": 30656,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 30656
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "filled-r2-post2",
+    "rate": 768,
+    "sent": 30656,
+    "completed": 30656,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 30656
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "filled-r3-base",
+    "rate": 768,
+    "sent": 30656,
+    "completed": 30656,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 30656
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "filled-r3-post2",
+    "rate": 768,
+    "sent": 30656,
+    "completed": 30656,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 30656
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "filled-user2-control",
+    "rate": 768,
+    "sent": 30656,
+    "completed": 30656,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 30656
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "generator-control",
+    "rate": 8192,
+    "sent": 327584,
+    "completed": 327584,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 327584
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 0,
+    "observed_root_samplers": [],
+    "passed": true
+  },
+  {
+    "case": "logging-off",
+    "rate": 1792,
+    "sent": 71174,
+    "completed": 71174,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 71174
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "memory2",
+    "rate": 1792,
+    "sent": 71168,
+    "completed": 71168,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 71168
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "mongo2",
+    "rate": 1792,
+    "sent": 71616,
+    "completed": 71616,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 71616
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "period10",
+    "rate": 1792,
+    "sent": 71616,
+    "completed": 51248,
+    "outstanding": 20368,
+    "http_errors": 0,
+    "server_status": {
+      "200": 51508
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "pilot-v3",
+    "rate": 1536,
+    "sent": 45632,
+    "completed": 45632,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 45632
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "pilot-v3",
+    "rate": 256,
+    "sent": 7616,
+    "completed": 7616,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 7616
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "pilot-v3",
+    "rate": 3072,
+    "sent": 92096,
+    "completed": 72591,
+    "outstanding": 19505,
+    "http_errors": 0,
+    "server_status": {
+      "200": 72847
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "populated-pilot",
+    "rate": 1280,
+    "sent": 50816,
+    "completed": 41729,
+    "outstanding": 9087,
+    "http_errors": 0,
+    "server_status": {
+      "200": 41870
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "populated-pilot",
+    "rate": 1792,
+    "sent": 71168,
+    "completed": 43171,
+    "outstanding": 27997,
+    "http_errors": 0,
+    "server_status": {
+      "200": 43317
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "populated-pilot",
+    "rate": 256,
+    "sent": 10176,
+    "completed": 10176,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 10176
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "return-base",
+    "rate": 1280,
+    "sent": 51136,
+    "completed": 51136,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 51136
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "return-base",
+    "rate": 1792,
+    "sent": 71616,
+    "completed": 71616,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 71616
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "trace-const-zero",
+    "rate": 1280,
+    "sent": 51136,
+    "completed": 51136,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 51136
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "const",
+        "True"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "trace-const-zero",
+    "rate": 1792,
+    "sent": 71616,
+    "completed": 71616,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 71616
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "const",
+        "True"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "trace-off",
+    "rate": 1280,
+    "sent": 51136,
+    "completed": 51136,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 51136
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 0,
+    "observed_root_samplers": [],
+    "passed": true
+  },
+  {
+    "case": "trace-off",
+    "rate": 1792,
+    "sent": 71616,
+    "completed": 71616,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 71616
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 0,
+    "observed_root_samplers": [],
+    "passed": true
+  },
+  {
+    "case": "trace-zero",
+    "rate": 1280,
+    "sent": 51136,
+    "completed": 51136,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 51136
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 26,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.001"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "trace-zero",
+    "rate": 1792,
+    "sent": 71616,
+    "completed": 71616,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 71616
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 58,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.001"
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "case": "window120",
+    "rate": 1792,
+    "sent": 214976,
+    "completed": 214976,
+    "outstanding": 0,
+    "http_errors": 0,
+    "server_status": {
+      "200": 214976
+    },
+    "memory_events_max": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "exported_traces": 100,
+    "observed_root_samplers": [
+      [
+        "probabilistic",
+        "0.2"
+      ]
+    ],
+    "passed": true
+  }
+]
