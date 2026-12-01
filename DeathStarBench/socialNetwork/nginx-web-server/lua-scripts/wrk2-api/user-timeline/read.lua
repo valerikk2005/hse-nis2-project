@@ -63,6 +63,7 @@ function _M.ReadUserTimeline()
   local span = tracer:start_span("ReadUserTimeline",
       {["references"] = {{"child_of", parent_span_context}}})
   local carrier = {}
+  carrier["bench-id"] = ngx.var.http_x_bench_id or ""
   tracer:text_map_inject(span:context(), carrier)
 
   ngx.req.read_body()

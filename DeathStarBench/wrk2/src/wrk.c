@@ -397,6 +397,15 @@ void *thread_main(void *arg) {
     if (!cfg.dynamic) {
         script_request(thread->L, &request, &length);
     }
+    thread->bench_events = NULL;
+    thread->bench_request = request ? strndup(request, length) : NULL;
+    if (getenv("BENCH_EVENTS_DIR")) {
+        char filename[4096];
+        snprintf(filename, sizeof(filename), "%s/client-%lu.csv", getenv("BENCH_EVENTS_DIR"), thread->tid);
+        thread->bench_events = fopen(filename, "w");
+        if (!thread->bench_events || !request) abort();
+        setvbuf(thread->bench_events, NULL, _IOFBF, 262144);
+    }
     thread->ff = NULL;
 
     if ((cfg.print_realtime_latency) && ((thread->tid%cfg.threads) == 0)) {
@@ -440,6 +449,8 @@ void *thread_main(void *arg) {
 
     aeDeleteEventLoop(loop);
  
+    if (thread->bench_events) fclose(thread->bench_events);
+    free(thread->bench_request);
     zfree(thread->cs);
 
     if (cfg.print_realtime_latency && (thread->tid % cfg.threads) == 0) fclose(thread->ff);
@@ -531,12 +542,17 @@ static int check_timeouts(aeEventLoop *loop, long long id, void *data) {
     uint64_t maxAge = now - (cfg.timeout * 1000); // us
     // printf("check_timeouts maxAge %ld, c->start %ld\n", maxAge, c->start);
     for (uint64_t i = 0; i < thread->connections; i++, c++) {
-        if (maxAge > c->start) {
+        if (!thread->bench_events && maxAge > c->start) {
             thread->errors.timeout++;
         }
     }
 
-    if (stop || now >= thread->stop_at) {
+    bool expired = now >= thread->stop_at;
+    if (thread->bench_events && expired) {
+        uint64_t drain = getenv("BENCH_DRAIN_SECONDS") ? strtoull(getenv("BENCH_DRAIN_SECONDS"), NULL, 10) : 10;
+        expired = thread->complete >= thread->sent || now >= thread->stop_at + drain * 1000000;
+    }
+    if (stop || expired) {
         aeStop(loop);
     }
 
@@ -684,6 +700,7 @@ static int response_complete(http_parser *parser) {
     uint64_t now = time_us();
     int status = parser->status_code;
 
+    if (thread->bench_events) fprintf(thread->bench_events, "R,%lu,%lu,%lu,%lu,%d\n", thread->tid, (uint64_t)(c - thread->cs), c->complete, now, status);
     thread->complete++;
     thread->requests++;
 
@@ -697,7 +714,7 @@ static int response_complete(http_parser *parser) {
         c->state = FIELD;
     }
 
-    if (now >= thread->stop_at) {
+    if (now >= thread->stop_at && !thread->bench_events) {
         aeStop(thread->loop);
         goto done;
     }
@@ -766,6 +783,10 @@ static void socket_connected(aeEventLoop *loop, int fd, void *data, int mask) {
 static void socket_writeable(aeEventLoop *loop, int fd, void *data, int mask) {
     connection *c = data;
     thread *thread = c->thread;
+    if (thread->bench_events && time_us() >= thread->stop_at && !c->written) {
+        aeDeleteFileEvent(loop, fd, AE_WRITABLE);
+        return;
+    }
     if (!c->written) {
         uint64_t time_usec_to_wait = usec_to_next_send(c);
         if (time_usec_to_wait) {
@@ -782,6 +803,15 @@ static void socket_writeable(aeEventLoop *loop, int fd, void *data, int mask) {
     if (!c->written && cfg.dynamic) {
         script_request(thread->L, &c->request, &c->length);
     }
+    if (!c->written && thread->bench_events) {
+        const char *end = strstr(thread->bench_request, "\r\n\r\n");
+        if (!end) abort();
+        size_t size = strlen(thread->bench_request) + 128;
+        if (c->bench_owned) free(c->request);
+        c->request = malloc(size);
+        c->bench_owned = true;
+        c->length = snprintf(c->request, size, "%.*s\r\nX-Bench-Id: %lu-%lu-%lu\r\n\r\n", (int)(end - thread->bench_request), thread->bench_request, thread->tid, (uint64_t)(c - thread->cs), c->sent);
+    }
     // buf: indicates the pos. where the request remaining to send is.
     char  *buf = c->request + c->written;
     // len: the length of request that haven't been sent.
@@ -795,6 +825,7 @@ static void socket_writeable(aeEventLoop *loop, int fd, void *data, int mask) {
     if (!c->written) {
         c->start = time_us();
         c->actual_latency_start[c->sent & MAXO] = c->start;
+        if (thread->bench_events) fprintf(thread->bench_events, "S,%lu,%lu,%lu,%lu,%lu\n", thread->tid, (uint64_t)(c - thread->cs), c->sent, c->start, c->thread_next);
         c->sent ++;
     }
     c->written += n;

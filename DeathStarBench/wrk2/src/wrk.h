@@ -34,6 +34,8 @@ typedef struct {
     pthread_t thread;
     aeEventLoop *loop;
     struct addrinfo *addr;
+    FILE *bench_events;
+    char *bench_request;
     uint64_t connections;
     int interval;
     uint64_t tid;
@@ -82,6 +84,7 @@ typedef struct connection {
     char *request;
     size_t length;
     size_t written;
+    bool bench_owned;
     uint64_t pending;
     buffer headers;
     buffer body;

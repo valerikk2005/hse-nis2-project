@@ -1,0 +1,8 @@
+__pycache__/
+core
+/data/
+/processed/
+/provenance/
+/verification/
+/figures/
+/audit.json

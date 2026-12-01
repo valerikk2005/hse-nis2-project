@@ -13,6 +13,7 @@
 
 #include "../../gen-cpp/PostStorageService.h"
 #include "../logger.h"
+#include "../BenchEvents.h"
 #include "../tracing.h"
 
 namespace social_network {
@@ -354,6 +355,7 @@ void PostStorageHandler::ReadPosts(
     std::vector<Post> &_return, int64_t req_id,
     const std::vector<int64_t> &post_ids,
     const std::map<std::string, std::string> &carrier) {
+  BenchScope bench(carrier, "post_handler");
   // Initialize a span
   TextMapReader reader(carrier);
   std::map<std::string, std::string> writer_text_map;

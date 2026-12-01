@@ -14,6 +14,7 @@
 #include "../ClientPool.h"
 #include "../ThriftClient.h"
 #include "../logger.h"
+#include "../BenchEvents.h"
 #include "../tracing.h"
 
 using namespace sw::redis;
@@ -186,6 +187,7 @@ void UserTimelineHandler::WriteUserTimeline(
 void UserTimelineHandler::ReadUserTimeline(
     std::vector<Post> &_return, int64_t req_id, int64_t user_id, int start,
     int stop, const std::map<std::string, std::string> &carrier) {
+  BenchScope bench(carrier, "user_handler");
   // Initialize a span
   TextMapReader reader(carrier);
   std::map<std::string, std::string> writer_text_map;
@@ -194,6 +196,7 @@ void UserTimelineHandler::ReadUserTimeline(
   auto span = opentracing::Tracer::Global()->StartSpan(
       "read_user_timeline_server", {opentracing::ChildOf(parent_span->get())});
   opentracing::Tracer::Global()->Inject(span->context(), writer);
+  writer_text_map["bench-id"] = bench.id;
 
   if (stop <= start || start < 0) {
     return;
@@ -203,6 +206,7 @@ void UserTimelineHandler::ReadUserTimeline(
       "read_user_timeline_redis_find_client",
       {opentracing::ChildOf(&span->context())});
 
+  BenchScope redis_bench(carrier, "redis");
   std::vector<std::string> post_ids_str;
   try {
     if (_redis_client_pool)
@@ -220,6 +224,7 @@ void UserTimelineHandler::ReadUserTimeline(
     throw err;
   }
   redis_span->Finish();
+  redis_bench.Finish();
 
   std::vector<int64_t> post_ids;
   for (auto &post_id_str : post_ids_str) {
@@ -231,8 +236,11 @@ void UserTimelineHandler::ReadUserTimeline(
   std::unordered_map<std::string, double> redis_update_map;
   if (mongo_start < stop) {
     // Instead find post_ids from mongodb
+    BenchScope mongo_pool_bench(carrier, "mongo_pool");
     mongoc_client_t *mongodb_client =
         mongoc_client_pool_pop(_mongodb_client_pool);
+    mongo_pool_bench.Finish();
+    BenchScope mongo_bench(carrier, "mongo");
     if (!mongodb_client) {
       ServiceException se;
       se.errorCode = ErrorCode::SE_MONGODB_ERROR;
@@ -302,7 +310,9 @@ void UserTimelineHandler::ReadUserTimeline(
 
   std::future<std::vector<Post>> post_future =
       std::async(std::launch::async, [&]() {
+        BenchScope pool_bench(carrier, "post_pool");
         auto post_client_wrapper = _post_client_pool->Pop();
+        pool_bench.Finish();
         if (!post_client_wrapper) {
           ServiceException se;
           se.errorCode = ErrorCode::SE_THRIFT_CONN_ERROR;
@@ -312,6 +322,7 @@ void UserTimelineHandler::ReadUserTimeline(
         std::vector<Post> _return_posts;
         auto post_client = post_client_wrapper->GetClient();
         try {
+          BenchScope rpc_bench(carrier, "post_rpc");
           post_client->ReadPosts(_return_posts, req_id, post_ids,
                                  writer_text_map);
         } catch (...) {
